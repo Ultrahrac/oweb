@@ -73,6 +73,29 @@ function createTaskCard(task, currentUser) {
         : 'Zatím nikdo nesplnil.';
     card.appendChild(status);
 
+    // Build visibility info text
+    let visibilityText = '';
+    if (task.visibility === 'everyone') {
+        visibilityText = 'Všichni mohou vidět';
+    } else if (task.visibility === 'creator') {
+        visibilityText = `Může vidět jen autor`;
+    } else if (task.selectedUser) {
+        visibilityText = `Vidí: ${task.selectedUser}`;
+    }
+
+    const meta = document.createElement('span');
+    meta.className = 'recipe-meta';
+    meta.textContent = `Vytvořil: ${task.createdBy || '—'}`;
+    if (visibilityText) {
+        const visSpan = document.createElement('span');
+        visSpan.style.fontSize = '12px';
+        visSpan.style.color = '#00eaff';
+        visSpan.style.marginLeft = '0.5rem';
+        visSpan.textContent = visibilityText;
+        meta.appendChild(visSpan);
+    }
+    card.appendChild(meta);
+
     const actions = document.createElement('div');
     actions.className = 'choice-grid';
 
@@ -176,6 +199,10 @@ async function fetchAndRenderTasks() {
             if (task.visibility === 'everyone') return true;
             // Tasks visible only to creator are shown only to the creator
             if (task.visibility === 'creator') return task.createdBy === currentUser;
+            // Tasks for specific user: shown if current user matches selectedUser or is the creator
+            if (task.visibility && task.selectedUser) {
+                return task.selectedUser === currentUser || task.createdBy === currentUser;
+            }
             return true;
         });
 
@@ -201,7 +228,20 @@ taskForm.addEventListener('submit', async (event) => {
 
     const title = document.getElementById('task-title').value.trim();
     const description = document.getElementById('task-description').value.trim();
-    const visibility = document.getElementById('task-visibility').value;
+    const visibilitySelect = document.getElementById('task-visibility');
+    const visibility = visibilitySelect.value;
+    let selectedUser = null;
+
+    // Pokud je zvoleno "creator", zkus najít přihlášeného uživatele
+    if (visibility === 'creator') {
+        try {
+            const meRes = await fetch('/api/me');
+            if (meRes.ok) {
+                const me = await meRes.json();
+                selectedUser = me.username || null;
+            }
+        } catch {}
+    }
 
     taskMessage.className = 'login-message';
 
@@ -215,7 +255,7 @@ taskForm.addEventListener('submit', async (event) => {
         const response = await fetch(API_URL, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ title, description, visibility }),
+            body: JSON.stringify({ title, description, visibility, selectedUser }),
         });
         if (response.status === 401) {
             window.location.href = '../index.html';

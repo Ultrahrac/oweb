@@ -73,8 +73,8 @@
   "hotPaths": [
     {
       "path": "kucharka/server.js",
-      "accessCount": 12.672184310329436,
-      "lastAccessed": 1798043992405,
+      "accessCount": 14.63685601986716,
+      "lastAccessed": 1798044337342,
       "type": "file"
     },
     {
@@ -91,8 +91,8 @@
     },
     {
       "path": "users.json",
-      "accessCount": 3.909075996862629,
-      "lastAccessed": 1798043759433,
+      "accessCount": 4.892774228247699,
+      "lastAccessed": 1798044280335,
       "type": "file"
     },
     {
@@ -127,8 +127,14 @@
     },
     {
       "path": "ukoly/ukoly.js",
-      "accessCount": 9.906610671951755,
-      "lastAccessed": 1798044019500,
+      "accessCount": 13.875579661864322,
+      "lastAccessed": 1798044397276,
+      "type": "file"
+    },
+    {
+      "path": "style.css",
+      "accessCount": 1,
+      "lastAccessed": 1798044280256,
       "type": "file"
     }
   ],

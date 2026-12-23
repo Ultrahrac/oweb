@@ -4,7 +4,14 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="6c4b9e47-90f0-4ea6-8eab-f4c4afc044af" name="Changes" comment="pridani ukoli" />
+    <list default="true" id="6c4b9e47-90f0-4ea6-8eab-f4c4afc044af" name="Changes" comment="uprava ukolu">
+      <change beforePath="$PROJECT_DIR$/.omc/project-memory.json" beforeDir="false" afterPath="$PROJECT_DIR$/.omc/project-memory.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.omc/state/idle-notif-cooldown.json" beforeDir="false" afterPath="$PROJECT_DIR$/.omc/state/idle-notif-cooldown.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.omc/state/sessions/b6a13faf-6897-4066-91a7-d45b9467f20f/pre-tool-advisory-throttle.json" beforeDir="false" afterPath="$PROJECT_DIR$/.omc/state/sessions/b6a13faf-6897-4066-91a7-d45b9467f20f/pre-tool-advisory-throttle.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.omc/state/sessions/b6a13faf-6897-4066-91a7-d45b9467f20f/session-started.json" beforeDir="false" afterPath="$PROJECT_DIR$/.omc/state/sessions/b6a13faf-6897-4066-91a7-d45b9467f20f/session-started.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/kucharka/server.js" beforeDir="false" afterPath="$PROJECT_DIR$/kucharka/server.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ukoly/ukoly.js" beforeDir="false" afterPath="$PROJECT_DIR$/ukoly/ukoly.js" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -40,61 +47,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.000388445548759" />
-      <entry key="MS500" value="1.2104221025477888" />
-      <entry key="S2" value="2.1105735131411456" />
-      <entry key="S5" value="3.2201363897622715" />
-      <entry key="S10" value="3.943445023889656" />
-      <entry key="S30" value="4.601733796424325" />
-      <entry key="S60" value="4.79442386487251" />
-      <entry key="M2" value="4.895579192561165" />
-      <entry key="M5" value="5.124014627092919" />
-      <entry key="M10" value="8.796728838520231" />
-      <entry key="M15" value="17.102844995181062" />
-      <entry key="M30" value="49.041960527263086" />
-      <entry key="H1" value="97.64341260579354" />
-      <entry key="H2" value="148.6535680778016" />
-      <entry key="H4" value="195.1014131506679" />
-      <entry key="D1" value="266.458507275359" />
-      <entry key="W1" value="284.7078492521162" />
+      <entry key="MS100" value="1.0000951128676883" />
+      <entry key="MS500" value="1.1649347046801766" />
+      <entry key="S2" value="2.4827840363378755" />
+      <entry key="S5" value="4.582875601890819" />
+      <entry key="S10" value="6.217156182731432" />
+      <entry key="S30" value="7.895640828423768" />
+      <entry key="S60" value="8.42159630190272" />
+      <entry key="M2" value="8.703914066226883" />
+      <entry key="M5" value="9.04419776838416" />
+      <entry key="M10" value="12.736219576160346" />
+      <entry key="M15" value="21.031539537228547" />
+      <entry key="M30" value="52.946753557504046" />
+      <entry key="H1" value="101.55047919891086" />
+      <entry key="H2" value="152.58330835624176" />
+      <entry key="H4" value="199.0554503620819" />
+      <entry key="D1" value="270.44807310161804" />
+      <entry key="W1" value="288.70625731839414" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
       <entry key="S2" value="0.0" />
-      <entry key="S5" value="3.0038669324512966E-136" />
-      <entry key="S10" value="1.7331673960343555E-68" />
-      <entry key="S30" value="2.60666044469679E-23" />
-      <entry key="S60" value="5.521784135219518E-12" />
-      <entry key="M2" value="2.955476723349765E-6" />
-      <entry key="M5" value="0.010768534907249395" />
-      <entry key="M10" value="0.218494263434667" />
-      <entry key="M15" value="0.666118443222723" />
-      <entry key="M30" value="2.34784735977943" />
-      <entry key="H1" value="4.881895753352609" />
-      <entry key="H2" value="7.657523278603802" />
-      <entry key="H4" value="10.635490886640463" />
-      <entry key="D1" value="16.166583461550108" />
-      <entry key="W1" value="17.716095416905343" />
+      <entry key="S5" value="1.534768334665244E-136" />
+      <entry key="S10" value="1.2388581455566235E-68" />
+      <entry key="S30" value="2.3306558628904728E-23" />
+      <entry key="S60" value="5.22127141637189E-12" />
+      <entry key="M2" value="2.8739285437625346E-6" />
+      <entry key="M5" value="0.010648685218039905" />
+      <entry key="M10" value="0.2172749824715936" />
+      <entry key="M15" value="0.6636380034230709" />
+      <entry key="M30" value="2.343471917494551" />
+      <entry key="H1" value="4.87734468785727" />
+      <entry key="H2" value="7.653953147492997" />
+      <entry key="H4" value="10.633011330118174" />
+      <entry key="D1" value="16.16595522143624" />
+      <entry key="W1" value="17.715997064583217" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9530029514738251" />
-      <entry key="MS500" value="1.1981347151612385" />
-      <entry key="S2" value="2.1038815466053" />
-      <entry key="S5" value="3.215358065021882" />
-      <entry key="S10" value="3.9403445617954196" />
-      <entry key="S30" value="4.600481212105653" />
-      <entry key="S60" value="4.793765275231117" />
-      <entry key="M2" value="4.89524419156497" />
-      <entry key="M5" value="5.1342831836384795" />
-      <entry key="M10" value="9.010500991099958" />
-      <entry key="M15" value="17.758188784976593" />
-      <entry key="M30" value="51.366954349896076" />
-      <entry key="H1" value="102.49858927836348" />
-      <entry key="H2" value="156.28904906997292" />
-      <entry key="H4" value="205.72156210703002" />
-      <entry key="D1" value="282.62130635844835" />
-      <entry key="W1" value="302.42335662344243" />
+      <entry key="MS100" value="0.9593553576862687" />
+      <entry key="MS500" value="1.1551167034070087" />
+      <entry key="S2" value="2.472741993813308" />
+      <entry key="S5" value="4.5733338996233535" />
+      <entry key="S10" value="6.21031376549005" />
+      <entry key="S30" value="7.892668843516195" />
+      <entry key="S60" value="8.420003431903085" />
+      <entry key="M2" value="8.703091777059935" />
+      <entry key="M5" value="9.054150615757976" />
+      <entry key="M10" value="12.948697613393973" />
+      <entry key="M15" value="21.684375446401237" />
+      <entry key="M30" value="55.26738069343491" />
+      <entry key="H1" value="106.40111278405512" />
+      <entry key="H2" value="160.21522102548883" />
+      <entry key="H4" value="209.67311910366584" />
+      <entry key="D1" value="286.6102433856958" />
+      <entry key="W1" value="306.4216662398085" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -106,37 +113,37 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "DefaultHtmlFileTemplate": "HTML File",
-    "JavaScript Debug.index.html.executor": "Debug",
-    "JavaScript Debug.kucharka.html.executor": "Debug",
-    "JavaScript Debug.ukoly.html.executor": "Debug",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "Node.js.server.js.executor": "Debug",
-    "RunOnceActivity.MCP Project settings loaded": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
-    "disable.download.node.interpreter.editor.notification": "true",
-    "git-widget-placeholder": "master",
-    "git.auto.fetch.suggestion.counter": "1",
-    "javascript.preferred.runtime.type.id": "node",
-    "junie.onboarding.icon.badge.shown": "true",
-    "last_opened_file_path": "T:/web/osobniweb",
-    "list.type.of.created.stylesheet": "CSS",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.jshint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.jshint": "",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "to.speed.mode.migration.done": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;DefaultHtmlFileTemplate&quot;: &quot;HTML File&quot;,
+    &quot;JavaScript Debug.index.html.executor&quot;: &quot;Debug&quot;,
+    &quot;JavaScript Debug.kucharka.html.executor&quot;: &quot;Debug&quot;,
+    &quot;JavaScript Debug.ukoly.html.executor&quot;: &quot;Debug&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;Node.js.server.js.executor&quot;: &quot;Debug&quot;,
+    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
+    &quot;disable.download.node.interpreter.editor.notification&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
+    &quot;git.auto.fetch.suggestion.counter&quot;: &quot;1&quot;,
+    &quot;javascript.preferred.runtime.type.id&quot;: &quot;node&quot;,
+    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;T:/web/osobniweb&quot;,
+    &quot;list.type.of.created.stylesheet&quot;: &quot;CSS&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
@@ -159,6 +166,7 @@
       <workItem from="1795445163675" duration="53000" />
       <workItem from="1797681918370" duration="7000" />
       <workItem from="1798032682678" duration="5899000" />
+      <workItem from="1798043895743" duration="566000" />
     </task>
     <task id="LOCAL-00001" summary="start">
       <option name="closed" value="true" />
@@ -216,7 +224,15 @@
       <option name="project" value="LOCAL" />
       <updated>1798039271254</updated>
     </task>
-    <option name="localTasksCounter" value="8" />
+    <task id="LOCAL-00008" summary="uprava ukolu">
+      <option name="closed" value="true" />
+      <created>1798044100529</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1798044100529</updated>
+    </task>
+    <option name="localTasksCounter" value="9" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -241,6 +257,7 @@
     <MESSAGE value="test push" />
     <MESSAGE value="vytvoreni users.json" />
     <MESSAGE value="pridani ukoli" />
-    <option name="LAST_COMMIT_MESSAGE" value="pridani ukoli" />
+    <MESSAGE value="uprava ukolu" />
+    <option name="LAST_COMMIT_MESSAGE" value="uprava ukolu" />
   </component>
 </project>

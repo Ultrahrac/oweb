@@ -539,7 +539,23 @@ const server = http.createServer(async (req, res) => {
                 return;
             }
             const session = getSession(req);
-            const visibility = typeof body.visibility === 'string' && body.visibility.trim() ? body.visibility.trim() : 'everyone';
+            let visibility = body.visibility;
+            const selectedUser = body.selectedUser || null;
+            // Validuj viditelnost: může to být username, 'everyone', 'creator' nebo žádný výběr
+            const users = loadUsers();
+            const validUsernames = users.map((u) => u.username);
+            // Pokud není viditelnost explicitně nastavena, default na 'everyone'
+            if (!visibility) {
+                visibility = 'everyone';
+            }
+            // Pokud je viditelnost username, ověř že uživatel existuje a má přístup
+            if (visibility && !validUsernames.includes(visibility)) {
+                visibility = 'everyone';
+            }
+            // Uživatel specifický viditelnost musí být v databázi uživatelů
+            if (selectedUser && !validUsernames.includes(selectedUser)) {
+                selectedUser = null;
+            }
             const newTask = {
                 id: crypto.randomUUID(),
                 title,
@@ -548,6 +564,7 @@ const server = http.createServer(async (req, res) => {
                 createdAt: Date.now(),
                 completedBy: [],
                 visibility,
+                selectedUser,
             };
             const tasks = readTasks();
             tasks.push(newTask);

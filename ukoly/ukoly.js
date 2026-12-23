@@ -29,6 +29,13 @@ document.querySelectorAll('[data-back-home]').forEach((btn) => {
     btn.addEventListener('click', () => showView('home'));
 });
 
+const backBtn = document.getElementById('back-btn');
+if (backBtn) {
+    backBtn.addEventListener('click', () => {
+        window.location.href = '../index.html';
+    });
+}
+
 const logoutBtn = document.getElementById('logout-btn');
 if (logoutBtn) {
     logoutBtn.addEventListener('click', async () => {

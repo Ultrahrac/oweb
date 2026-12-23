@@ -108,6 +108,19 @@ function userHasAccess(user, routeKey) {
     return user.allowedKeys.includes('*') || user.allowedKeys.includes(routeKey);
 }
 
+function getAvailableSections(allowedKeys) {
+    if (!Array.isArray(allowedKeys)) {
+        return [];
+    }
+    return Object.entries(ROUTES)
+        .filter(([key]) => allowedKeys.includes('*') || allowedKeys.includes(key))
+        .map(([key, cfg]) => ({
+            key,
+            name: key.charAt(0).toUpperCase() + key.slice(1),
+            page: cfg.page,
+        }));
+}
+
 function parseCookies(cookieHeader) {
     const cookies = {};
     if (!cookieHeader) {
@@ -411,14 +424,7 @@ const server = http.createServer(async (req, res) => {
             setSessionCookie(req, res, token);
 
             // Sestav seznam dostupných sekcí z ROUTES
-            const allowedKeys = matchedUser.allowedKeys;
-            const availableSections = Object.entries(ROUTES)
-                .filter(([key]) => allowedKeys.includes('*') || allowedKeys.includes(key))
-                .map(([key, cfg]) => ({
-                    key,
-                    name: key.charAt(0).toUpperCase() + key.slice(1), // Kucharka, Ukoly
-                    page: cfg.page,
-                }));
+            const availableSections = getAvailableSections(matchedUser.allowedKeys);
 
             sendJson(res, 200, { ok: true, sections: availableSections, username: matchedUser.username });
         } catch (error) {
@@ -780,7 +786,11 @@ const server = http.createServer(async (req, res) => {
             sendJson(res, 401, { error: 'Nejsi přihlášený.' });
             return;
         }
-        sendJson(res, 200, { username: session.username, allowedKeys: session.allowedKeys });
+        sendJson(res, 200, {
+            username: session.username,
+            allowedKeys: session.allowedKeys,
+            sections: getAvailableSections(session.allowedKeys),
+        });
         return;
     }
 

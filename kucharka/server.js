@@ -5,8 +5,23 @@ const crypto = require('crypto');
 
 const PORT = Number(process.env.PORT) || 3000;
 const ROOT_DIR = path.resolve(__dirname, '..');
-const DATA_FILE = path.join(__dirname, 'recepty.json');
-const TASKS_DATA_FILE = path.join(ROOT_DIR, 'ukoly', 'ukoly.json');
+// Na Railway se data ukládají na připojený disk, lokálně do souborů v projektu
+const DATA_DIR = process.env.RAILWAY_VOLUME_MOUNT_PATH;
+
+function dataFile(repoFile) {
+    if (!DATA_DIR) {
+        return repoFile;
+    }
+    const target = path.join(DATA_DIR, path.basename(repoFile));
+    // Prázdný disk se poprvé naplní obsahem z repozitáře
+    if (!fs.existsSync(target) && fs.existsSync(repoFile)) {
+        fs.copyFileSync(repoFile, target);
+    }
+    return target;
+}
+
+const DATA_FILE = dataFile(path.join(__dirname, 'recepty.json'));
+const TASKS_DATA_FILE = dataFile(path.join(ROOT_DIR, 'ukoly', 'ukoly.json'));
 const USERS_FILE = path.join(ROOT_DIR, 'users.json');
 
 const SESSION_COOKIE = 'oweb_session';
@@ -211,6 +226,21 @@ function readTasks() {
 
 function writeTasks(tasks) {
     fs.writeFileSync(TASKS_DATA_FILE, JSON.stringify(tasks, null, 2) + '\n', 'utf-8');
+}
+
+function canSeeTask(task, username) {
+    if (task.createdBy === username) return true;
+    if (task.visibility === 'creator') return false;
+    if (task.visibility === 'users') {
+        return Array.isArray(task.visibleTo) && task.visibleTo.includes(username);
+    }
+    return true;
+}
+
+function taskUsernames() {
+    return loadUsers()
+        .filter((user) => userHasAccess(user, 'ukoly'))
+        .map((user) => user.username);
 }
 
 function sendJson(res, statusCode, payload) {
@@ -516,10 +546,28 @@ const server = http.createServer(async (req, res) => {
         }
     }
 
+    // GET /api/users - uživatelé s přístupem k úkolům (jen jména)
+    if (req.method === 'GET' && pathname === '/api/users') {
+        const session = getSession(req);
+        if (!session || !userHasAccess(session, 'ukoly')) {
+            sendJson(res, 401, { error: 'Pro přístup k úkolům se nejdřív přihlas.' });
+            return;
+        }
+        try {
+            sendJson(res, 200, taskUsernames());
+        } catch (error) {
+            console.error('Chyba při čtení uživatelů:', error);
+            sendJson(res, 500, { error: 'Nepodařilo se načíst uživatele.' });
+        }
+        return;
+    }
+
     // GET /api/tasks - seznam úkolů
     if (req.method === 'GET' && pathname === '/api/tasks') {
         try {
-            const tasks = readTasks();
+            const { username } = getSession(req);
+            // Úkoly se posílají jen těm, kdo je smí vidět
+            const tasks = readTasks().filter((task) => canSeeTask(task, username));
             sendJson(res, 200, tasks);
         } catch (error) {
             console.error('Chyba při čtení úkolů:', error);
@@ -539,22 +587,16 @@ const server = http.createServer(async (req, res) => {
                 return;
             }
             const session = getSession(req);
-            let visibility = body.visibility;
-            const selectedUser = body.selectedUser || null;
-            // Validuj viditelnost: může to být username, 'everyone', 'creator' nebo žádný výběr
-            const users = loadUsers();
-            const validUsernames = users.map((u) => u.username);
-            // Pokud není viditelnost explicitně nastavena, default na 'everyone'
-            if (!visibility) {
-                visibility = 'everyone';
-            }
-            // Pokud je viditelnost username, ověř že uživatel existuje a má přístup
-            if (visibility && !validUsernames.includes(visibility)) {
-                visibility = 'everyone';
-            }
-            // Uživatel specifický viditelnost musí být v databázi uživatelů
-            if (selectedUser && !validUsernames.includes(selectedUser)) {
-                selectedUser = null;
+            const visibility = ['creator', 'users'].includes(body.visibility)
+                ? body.visibility
+                : 'everyone';
+            // Autor svůj úkol vidí vždy, ostatní jména musí existovat
+            let visibleTo;
+            if (visibility === 'users') {
+                const requested = Array.isArray(body.visibleTo) ? body.visibleTo : [];
+                visibleTo = taskUsernames().filter(
+                    (name) => name === session.username || requested.includes(name)
+                );
             }
             const newTask = {
                 id: crypto.randomUUID(),
@@ -564,7 +606,7 @@ const server = http.createServer(async (req, res) => {
                 createdAt: Date.now(),
                 completedBy: [],
                 visibility,
-                selectedUser,
+                visibleTo,
             };
             const tasks = readTasks();
             tasks.push(newTask);
@@ -592,7 +634,7 @@ const server = http.createServer(async (req, res) => {
             const session = getSession(req);
             const tasks = readTasks();
             const task = tasks.find((t) => t.id === id);
-            if (!task) {
+            if (!task || !canSeeTask(task, session.username)) {
                 sendJson(res, 404, { error: 'Úkol nenalezen.' });
                 return;
             }
@@ -616,7 +658,7 @@ const server = http.createServer(async (req, res) => {
             const session = getSession(req);
             const tasks = readTasks();
             const task = tasks.find((t) => t.id === id);
-            if (!task) {
+            if (!task || !canSeeTask(task, session.username)) {
                 sendJson(res, 404, { error: 'Úkol nenalezen.' });
                 return;
             }
@@ -645,6 +687,7 @@ const server = http.createServer(async (req, res) => {
                 sendJson(res, 404, { error: 'Úkol nenalezen.' });
                 return;
             }
+            const session = getSession(req);
             // Only the creator can delete the task
             if (task.createdBy !== session.username) {
                 sendJson(res, 403, { error: 'Smazat úkol může jen jeho autor.' });

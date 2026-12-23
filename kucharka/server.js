@@ -519,7 +519,11 @@ const server = http.createServer(async (req, res) => {
     // GET /api/tasks - seznam úkolů
     if (req.method === 'GET' && pathname === '/api/tasks') {
         try {
-            const tasks = readTasks();
+            const { username } = getSession(req);
+            // Úkoly „jen autor“ se nikomu jinému neposílají
+            const tasks = readTasks().filter(
+                (task) => task.visibility !== 'creator' || task.createdBy === username
+            );
             sendJson(res, 200, tasks);
         } catch (error) {
             console.error('Chyba při čtení úkolů:', error);
@@ -549,7 +553,7 @@ const server = http.createServer(async (req, res) => {
                 visibility = 'everyone';
             }
             // Pokud je viditelnost username, ověř že uživatel existuje a má přístup
-            if (visibility && !validUsernames.includes(visibility)) {
+            if (visibility !== 'creator' && !validUsernames.includes(visibility)) {
                 visibility = 'everyone';
             }
             // Uživatel specifický viditelnost musí být v databázi uživatelů

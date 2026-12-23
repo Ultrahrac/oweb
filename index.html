@@ -22,11 +22,32 @@
                 <img src="img/fac.png" alt="facebook-icon">
                 <a href="https://www.facebook.com/profile.php?id=61573955124414">Facebook</a>
             </div>
+            <div class="socials-box">
+                <img src="img/git.png" alt="Github-icon">
+                <a href="https://github.com/Ultrahrac">Github</a>
+            </div>
         </div>
-        <div>
-            <h2>Kontakty</h2>
+        <div class="login-column">
+            <h2>Přihlášení</h2>
+            <form id="login-form" class="login-form" novalidate>
+                <div class="form-group">
+                    <label for="login-key">Klíč</label>
+                    <input type="text" id="login-key" name="key" placeholder="Zadej klíč" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-username">Jméno</label>
+                    <input type="text" id="login-username" name="username" placeholder="Zadej jméno" autocomplete="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Heslo</label>
+                    <input type="password" id="login-password" name="password" placeholder="Zadej heslo" autocomplete="current-password" required>
+                </div>
+                <button type="submit" class="login-btn">Přihlásit se</button>
+                <p id="login-message" class="login-message" role="status" aria-live="polite"></p>
+            </form>
         </div>
     </section>
 
+    <script src="index.js"></script>
 </body>
 </html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <title>Kuchařka</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Oliver Prosický">
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <header>
+        <h1>Kuchařka</h1>
+    </header>
+    <main class="kucharka">
+        <!-- Úvodní výběr -->
+        <section id="view-home" class="kucharka-home">
+            <p class="kucharka-back"><a href="../index.html">← Zpět na úvod</a></p>
+            <div class="choice-grid">
+                <button type="button" id="open-create-btn" class="choice-card">
+                    <span class="choice-title">Vytvořit recept</span>
+                    <span class="choice-desc">Přidej nový recept do databáze na serveru</span>
+                </button>
+                <button type="button" id="open-database-btn" class="choice-card">
+                    <span class="choice-title">Databáze receptů</span>
+                    <span class="choice-desc">Prohlížej všechny uložené recepty</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Sekce: Vytvořit recept -->
+        <section id="view-create" class="recipe-panel" hidden>
+            <p class="kucharka-back">
+                <button type="button" class="link-back-btn" data-back-home>← Zpět na výběr</button>
+            </p>
+            <h2>Vytvořit recept</h2>
+            <form id="recipe-form" class="recipe-form">
+                <div class="form-group">
+                    <label for="recipe-title">Název receptu</label>
+                    <input type="text" id="recipe-title" placeholder="Např. Palačinky" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="recipe-time">Doba přípravy</label>
+                        <input type="text" id="recipe-time" placeholder="Např. 20 min">
+                    </div>
+                    <div class="form-group">
+                        <label for="recipe-servings">Porce</label>
+                        <input type="text" id="recipe-servings" placeholder="Např. 4 porce">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="recipe-ingredients">Suroviny (každou na nový řádek)</label>
+                    <textarea id="recipe-ingredients" rows="4" placeholder="250 ml mléka&#10;150 g hladké mouky&#10;1 vejce" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="recipe-steps">Postup</label>
+                    <textarea id="recipe-steps" rows="5" placeholder="Smíchej suroviny do hladkého těsta a smaž na pánvi..." required></textarea>
+                </div>
+                <button type="submit" class="login-btn">Přidat recept</button>
+                <p id="recipe-message" class="login-message" role="status" aria-live="polite"></p>
+            </form>
+        </section>
+
+        <!-- Sekce: Databáze receptů -->
+        <section id="view-database" class="recipes-section" hidden>
+            <p class="kucharka-back">
+                <button type="button" class="link-back-btn" data-back-home>← Zpět na výběr</button>
+            </p>
+            <h2>Databáze receptů</h2>
+            <p id="database-message" class="login-message" role="status" aria-live="polite"></p>
+            <div id="recipe-list" class="recipe-list"></div>
+        </section>
+    </main>
+
+    <script src="kucharka.js"></script>
+</body>
+</html>

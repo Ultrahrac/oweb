@@ -33,9 +33,15 @@ a {
     color: #BDD9D7;
     width: 100%;
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
-    div {
-        width: 55dvw;
+    align-items: flex-start;
+    gap: 2rem;
+    padding: 1rem 2rem 3rem;
+    box-sizing: border-box;
+    > div {
+        flex: 1 1 320px;
+        max-width: 560px;
         text-align: center;
     }
 }
@@ -56,4 +62,289 @@ a {
         height: 60px;
         border-radius: 15px;
     }
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-width: 380px;
+    margin: 0 auto;
+    padding: 1.5rem;
+    background: rgba(8, 9, 27, 0.55);
+    border: 1px solid rgba(189, 217, 215, 0.3);
+    border-radius: 20px;
+    backdrop-filter: blur(8px);
+    text-align: left;
+    box-sizing: border-box;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.form-group label {
+    font-size: 18px;
+    color: #BDD9D7;
+}
+
+.form-group input {
+    padding: 0.65rem 0.9rem;
+    font-size: 16px;
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(189, 217, 215, 0.35);
+    border-radius: 12px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input::placeholder {
+    color: rgba(189, 217, 215, 0.55);
+}
+
+.form-group input:focus {
+    border-color: #00eaff;
+    box-shadow: 0 0 0 2px rgba(0, 234, 255, 0.25);
+}
+
+.login-btn {
+    margin-top: 0.5rem;
+    padding: 0.75rem 1.25rem;
+    font-size: 18px;
+    font-weight: 600;
+    color: #03363D;
+    background-color: #BDD9D7;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.15s, background-color 0.2s;
+}
+
+.login-btn:hover {
+    background-color: #d6ebe9;
+    transform: translateY(-1px);
+}
+
+.login-btn:active {
+    transform: translateY(0);
+}
+
+.login-message {
+    min-height: 1.2em;
+    margin: 0;
+    font-size: 15px;
+    text-align: center;
+}
+
+.login-message.error {
+    color: #ff8a8a;
+}
+
+.login-message.success {
+    color: #6ef7b2;
+}
+
+.login-message.info {
+    color: #00eaff;
+}
+
+.kucharka {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 1.5rem 1.5rem 3rem;
+    color: #BDD9D7;
+    font-size: 18px;
+    box-sizing: border-box;
+}
+
+.kucharka-back {
+    margin: 0 0 1.5rem;
+}
+
+.choice-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.choice-card {
+    flex: 1 1 280px;
+    max-width: 400px;
+    min-height: 200px;
+    padding: 2rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    text-align: center;
+    font-family: inherit;
+    color: #BDD9D7;
+    background: rgba(8, 9, 27, 0.55);
+    border: 1px solid rgba(189, 217, 215, 0.35);
+    border-radius: 20px;
+    backdrop-filter: blur(8px);
+    cursor: pointer;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.choice-card:hover {
+    transform: translateY(-3px);
+    border-color: #00eaff;
+    box-shadow: 0 0 24px rgba(0, 234, 255, 0.2);
+}
+
+.choice-title {
+    font-size: 28px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.choice-desc {
+    font-size: 16px;
+    color: rgba(189, 217, 215, 0.8);
+}
+
+.link-back-btn {
+    padding: 0;
+    font-size: 20px;
+    font-family: inherit;
+    color: #BDD9D7;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.link-back-btn:hover {
+    color: #00eaff;
+}
+
+.recipe-panel,
+.recipe-card {
+    padding: 1.5rem;
+    background: rgba(8, 9, 27, 0.55);
+    border: 1px solid rgba(189, 217, 215, 0.3);
+    border-radius: 20px;
+    backdrop-filter: blur(8px);
+    box-sizing: border-box;
+}
+
+.recipe-panel h2,
+.recipes-section h2 {
+    margin-top: 0;
+    font-size: 28px;
+}
+
+.recipe-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.form-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.form-row .form-group {
+    flex: 1 1 200px;
+}
+
+.form-group textarea {
+    padding: 0.65rem 0.9rem;
+    font-size: 16px;
+    font-family: inherit;
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(189, 217, 215, 0.35);
+    border-radius: 12px;
+    outline: none;
+    resize: vertical;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group textarea::placeholder {
+    color: rgba(189, 217, 215, 0.55);
+}
+
+.form-group textarea:focus {
+    border-color: #00eaff;
+    box-shadow: 0 0 0 2px rgba(0, 234, 255, 0.25);
+}
+
+.recipe-note {
+    margin: 0;
+    font-size: 14px;
+    color: rgba(189, 217, 215, 0.75);
+}
+
+.recipes-section {
+    margin-top: 0;
+}
+
+.recipe-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.recipe-card-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem 1rem;
+    border-bottom: 1px solid rgba(189, 217, 215, 0.2);
+    padding-bottom: 0.6rem;
+    margin-bottom: 1rem;
+}
+
+.recipe-card-header h3 {
+    margin: 0;
+    font-size: 24px;
+    color: #ffffff;
+}
+
+.recipe-meta {
+    font-size: 15px;
+    color: #00eaff;
+}
+
+.recipe-card h4 {
+    margin: 1rem 0 0.4rem;
+    font-size: 18px;
+    color: #BDD9D7;
+}
+
+.recipe-card ul {
+    margin: 0;
+    padding-left: 1.25rem;
+}
+
+.recipe-steps {
+    margin: 0;
+    white-space: pre-line;
+    line-height: 1.5;
+}
+
+.recipe-delete-btn {
+    margin-top: 1.25rem;
+    padding: 0.45rem 0.9rem;
+    font-size: 14px;
+    color: #ff8a8a;
+    background: transparent;
+    border: 1px solid rgba(255, 138, 138, 0.5);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.recipe-delete-btn:hover {
+    background: rgba(255, 138, 138, 0.15);
 }

@@ -6,7 +6,7 @@ const crypto = require('crypto');
 const PORT = Number(process.env.PORT) || 3000;
 const ROOT_DIR = path.resolve(__dirname, '..');
 const DATA_FILE = path.join(__dirname, 'recepty.json');
-const USERS_FILE = path.join(__dirname, 'users.json');
+const USERS_FILE = path.join(ROOT_DIR, 'users.json');
 
 const SESSION_COOKIE = 'oweb_session';
 const SESSION_TTL_MS = 24 * 60 * 60 * 1000; // 24 hodin
@@ -25,8 +25,8 @@ const ROUTES = {
 };
 
 const BLOCKED_FILES = new Set([
+    '/users.json',
     '/kucharka/server.js',
-    '/kucharka/users.json',
     '/kucharka/recepty.json',
 ]);
 

@@ -645,6 +645,7 @@ const server = http.createServer(async (req, res) => {
                 sendJson(res, 404, { error: 'Úkol nenalezen.' });
                 return;
             }
+            const session = getSession(req);
             // Only the creator can delete the task
             if (task.createdBy !== session.username) {
                 sendJson(res, 403, { error: 'Smazat úkol může jen jeho autor.' });

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Chat</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Oliver Prosický">
+    <link rel="icon" type="image/svg+xml" href="../img/favicon.svg">
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <header>
+        <h1>AI Chat</h1>
+    </header>
+    <main class="kucharka">
+        <section id="view-chat" class="kucharka-home">
+            <p class="kucharka-back">
+                <button type="button" id="logout-btn" class="link-back-btn">← Odhlásit se</button>
+            </p>
+            <div class="chat-container">
+                <div id="chat-messages" class="chat-messages" role="log" aria-live="polite"></div>
+                <form id="chat-form" class="chat-form">
+                    <div class="form-group">
+                        <label for="api-key" class="visually-hidden">API klíč</label>
+                        <input type="password" id="api-key" placeholder="API klíč (sk-...)" autocomplete="off">
+                    </div>
+                    <div class="form-group">
+                        <label for="model-select" class="visually-hidden">Model</label>
+                        <select id="model-select">
+                            <option value="claude-sonnet-4-5">Claude Sonnet 4.5</option>
+                            <option value="claude-opus-4-5">Claude Opus 4.5</option>
+                            <option value="claude-haiku-4-5">Claude Haiku 4.5</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="user-input" class="visually-hidden">Zpráva</label>
+                        <textarea id="user-input" rows="3" placeholder="Napiš zprávu... (Shift+Enter pro nový řádek)" aria-label="Zpráva"></textarea>
+                    </div>
+                    <div class="chat-actions">
+                        <button type="submit" class="login-btn" id="send-btn">Odeslat</button>
+                        <button type="button" class="login-btn secondary" id="clear-btn">Vymazat chat</button>
+                    </div>
+                    <p id="chat-message" class="login-message" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <script src="ai.js"></script>
+</body>
+</html>

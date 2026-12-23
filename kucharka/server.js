@@ -39,6 +39,10 @@ const ROUTES = {
         page: 'ukoly/ukoly.html',
         prefix: '/ukoly/',
     },
+    ai: {
+        page: 'ai/ai.html',
+        prefix: '/ai/',
+    },
     // Další sekce můžeš přidat například takto:
     // nakup: { page: 'nakup/nakup.html', prefix: '/nakup/' },
     // kalendar: { page: 'kalendar/kalendar.html', prefix: '/kalendar/' },
@@ -681,13 +685,13 @@ const server = http.createServer(async (req, res) => {
                 sendJson(res, 400, { error: 'Chybí ID úkolu.' });
                 return;
             }
+            const session = getSession(req);
             const tasks = readTasks();
             const task = tasks.find((t) => t.id === id);
             if (!task) {
                 sendJson(res, 404, { error: 'Úkol nenalezen.' });
                 return;
             }
-            const session = getSession(req);
             // Only the creator can delete the task
             if (task.createdBy !== session.username) {
                 sendJson(res, 403, { error: 'Smazat úkol může jen jeho autor.' });
@@ -703,6 +707,68 @@ const server = http.createServer(async (req, res) => {
         } catch (error) {
             console.error('Chyba při mazání úkolu:', error);
             sendJson(res, 500, { error: 'Nepodařilo se smazat úkol.' });
+        }
+        return;
+    }
+
+    // POST /api/ai - AI chat endpoint
+    if (req.method === 'POST' && pathname === '/api/ai') {
+        const session = getSession(req);
+        if (!session || !userHasAccess(session, 'ai')) {
+            sendJson(res, 401, { error: 'Pro přístup k AI chatu se nejdřív přihlas.' });
+            return;
+        }
+        try {
+            const body = await parseJsonBody(req);
+            const messages = Array.isArray(body.messages) ? body.messages : [];
+            const apiKey = typeof body.apiKey === 'string' ? body.apiKey.trim() : '';
+            const model = typeof body.model === 'string' ? body.model : 'claude-sonnet-4-5';
+
+            if (!messages.length) {
+                sendJson(res, 400, { error: 'Chybí zprávy.' });
+                return;
+            }
+            if (!apiKey) {
+                sendJson(res, 400, { error: 'Chybí API klíč.' });
+                return;
+            }
+
+            // Proxy request to Anthropic API
+            const anthropicResponse = await fetch('https://api.anthropic.com/v1/messages', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'x-api-key': apiKey,
+                    'anthropic-version': '2023-06-01',
+                },
+                body: JSON.stringify({
+                    model,
+                    max_tokens: 4096,
+                    messages: messages.map(m => ({ role: m.role, content: m.content })),
+                }),
+            });
+
+            const data = await anthropicResponse.json();
+
+            if (!anthropicResponse.ok) {
+                console.error('Anthropic API error:', data);
+                sendJson(res, 502, { error: data.error?.message || 'Chyba AI služby.' });
+                return;
+            }
+
+            const reply = data.content?.[0]?.text || 'Bez odpovědi.';
+            sendJson(res, 200, { message: reply });
+        } catch (error) {
+            if (error.message === 'INVALID_JSON') {
+                sendJson(res, 400, { error: 'Neplatný JSON.' });
+                return;
+            }
+            if (error.message === 'PAYLOAD_TOO_LARGE') {
+                sendJson(res, 413, { error: 'Požadavek je příliš velký.' });
+                return;
+            }
+            console.error('Chyba při AI chatu:', error);
+            sendJson(res, 500, { error: 'Nepodařilo se zpracovat AI požadavek.' });
         }
         return;
     }

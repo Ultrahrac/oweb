@@ -6,6 +6,9 @@ const sectionPickerTitle = document.getElementById('section-picker-title');
 const sectionLogoutBtn = document.getElementById('section-logout-btn');
 
 if (loginForm && loginMessage) {
+    // Na startu zkusíme zjistit, zda uživatel má aktivní session
+    checkExistingSession();
+
     loginForm.addEventListener('submit', async (event) => {
         event.preventDefault();
 
@@ -49,6 +52,32 @@ if (loginForm && loginMessage) {
             loginMessage.classList.add('error');
         }
     });
+}
+
+async function checkExistingSession() {
+    try {
+        const response = await fetch('/api/me');
+        if (response.ok) {
+            const data = await response.json();
+            if (data.username && data.allowedKeys) {
+                // Sestavíme sekce z allowedKeys
+                const sections = data.allowedKeys
+                    .filter(key => key === 'kucharka' || key === 'ukoly')
+                    .map(key => ({
+                        key,
+                        name: key.charAt(0).toUpperCase() + key.slice(1),
+                        page: `${key}/${key}.html`
+                    }));
+                if (sections.length > 0) {
+                    showSectionPicker(sections, data.username);
+                    return;
+                }
+            }
+        }
+    } catch {}
+    // Žádná validní session, zobrazíme formulář
+    loginForm.hidden = false;
+    sectionPicker.hidden = true;
 }
 
 function showSectionPicker(sections, username) {

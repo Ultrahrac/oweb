@@ -73,8 +73,8 @@
   "hotPaths": [
     {
       "path": "kucharka/server.js",
-      "accessCount": 22.759711961543378,
-      "lastAccessed": 1798051865594,
+      "accessCount": 30.10874120789369,
+      "lastAccessed": 1798055059270,
       "type": "file"
     },
     {
@@ -85,20 +85,20 @@
     },
     {
       "path": "index.js",
-      "accessCount": 12.86389970423512,
-      "lastAccessed": 1798051937552,
+      "accessCount": 16.647615159674316,
+      "lastAccessed": 1798053918165,
       "type": "file"
     },
     {
       "path": "users.json",
-      "accessCount": 4.892774228247699,
-      "lastAccessed": 1798044280335,
+      "accessCount": 5.542336323083754,
+      "lastAccessed": 1798053543986,
       "type": "file"
     },
     {
       "path": "kucharka/kucharka.html",
-      "accessCount": 1,
-      "lastAccessed": 1798037795458,
+      "accessCount": 4.873676511101969,
+      "lastAccessed": 1798053653025,
       "type": "file"
     },
     {
@@ -115,26 +115,38 @@
     },
     {
       "path": "ukoly/ukoly.json",
-      "accessCount": 1.954479878746333,
-      "lastAccessed": 1798043852454,
+      "accessCount": 2.8114529381714317,
+      "lastAccessed": 1798053325126,
       "type": "file"
     },
     {
       "path": "ukoly/ukoly.html",
-      "accessCount": 2.953927694176759,
-      "lastAccessed": 1798043935980,
+      "accessCount": 6.724896098821044,
+      "lastAccessed": 1798053656753,
       "type": "file"
     },
     {
       "path": "ukoly/ukoly.js",
-      "accessCount": 13.875579661864322,
-      "lastAccessed": 1798044397276,
+      "accessCount": 13.916520525888531,
+      "lastAccessed": 1798053325036,
       "type": "file"
     },
     {
       "path": "style.css",
-      "accessCount": 1.9414376789782093,
-      "lastAccessed": 1798051802456,
+      "accessCount": 6.861778721389576,
+      "lastAccessed": 1798055555287,
+      "type": "file"
+    },
+    {
+      "path": "ai/ai.html",
+      "accessCount": 1,
+      "lastAccessed": 1798053654663,
+      "type": "file"
+    },
+    {
+      "path": "ai/ai.js",
+      "accessCount": 1,
+      "lastAccessed": 1798053948399,
       "type": "file"
     }
   ],

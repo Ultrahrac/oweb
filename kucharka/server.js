@@ -598,6 +598,19 @@ const server = http.createServer(async (req, res) => {
                     (name) => name === session.username || requested.includes(name)
                 );
             }
+            // Skupina je nepovinná; stejný název s jinou velikostí písmen patří do té samé
+            let group =
+                typeof body.group === 'string'
+                    ? body.group.trim().replace(/\s+/g, ' ').slice(0, 40)
+                    : '';
+            if (group) {
+                const existing = readTasks().find(
+                    (task) =>
+                        canSeeTask(task, session.username) &&
+                        task.group?.toLocaleLowerCase('cs') === group.toLocaleLowerCase('cs')
+                );
+                if (existing) group = existing.group;
+            }
             const newTask = {
                 id: crypto.randomUUID(),
                 title,
@@ -607,6 +620,7 @@ const server = http.createServer(async (req, res) => {
                 completedBy: [],
                 visibility,
                 visibleTo,
+                group: group || undefined,
             };
             const tasks = readTasks();
             tasks.push(newTask);

@@ -18,6 +18,7 @@ document.getElementById('open-create-btn').addEventListener('click', () => {
     taskMessage.className = 'login-message';
     showView('create');
     renderUserOptions();
+    renderGroupOptions();
 });
 
 document.getElementById('open-database-btn').addEventListener('click', () => {
@@ -38,6 +39,72 @@ if (logoutBtn) {
             window.location.href = '../index.html';
         }
     });
+}
+
+const groupInput = document.getElementById('task-group');
+const groupOptions = document.getElementById('task-group-options');
+const closedFolders = new Set();
+
+function groupNames(tasks) {
+    return [...new Set(tasks.map((task) => task.group).filter(Boolean))]
+        .sort((a, b) => a.localeCompare(b, 'cs'));
+}
+
+function markSelectedGroup() {
+    const value = groupInput.value.trim().toLocaleLowerCase('cs');
+    groupOptions.querySelectorAll('button').forEach((chip) => {
+        chip.setAttribute('aria-pressed', String(chip.textContent.toLocaleLowerCase('cs') === value));
+    });
+}
+
+groupInput.addEventListener('input', markSelectedGroup);
+
+// Tlačítka s už existujícími skupinami; nová vznikne prostým napsáním názvu
+async function renderGroupOptions() {
+    try {
+        const response = await fetch(API_URL);
+        if (!response.ok) return;
+        const chips = groupNames(await response.json()).map((name) => {
+            const chip = document.createElement('button');
+            chip.type = 'button';
+            chip.className = 'group-chip';
+            chip.textContent = name;
+            chip.addEventListener('click', () => {
+                groupInput.value = chip.getAttribute('aria-pressed') === 'true' ? '' : name;
+                markSelectedGroup();
+            });
+            return chip;
+        });
+        groupOptions.replaceChildren(...chips);
+        markSelectedGroup();
+    } catch {
+        // Bez nabídky skupin jde název pořád napsat ručně
+    }
+}
+
+function createFolder(name, tasks, currentUser) {
+    const folder = document.createElement('details');
+    folder.className = 'task-folder';
+    folder.open = !closedFolders.has(name);
+    folder.addEventListener('toggle', () => {
+        if (folder.open) closedFolders.delete(name);
+        else closedFolders.add(name);
+    });
+
+    const summary = document.createElement('summary');
+    const title = document.createElement('span');
+    title.textContent = name || 'Bez skupiny';
+    const count = document.createElement('span');
+    count.className = 'task-folder-count';
+    count.textContent = tasks.length;
+    summary.append(title, count);
+
+    const list = document.createElement('div');
+    list.className = 'recipe-list';
+    list.append(...tasks.map((task) => createTaskCard(task, currentUser)));
+
+    folder.append(summary, list);
+    return folder;
 }
 
 const userOptions = document.getElementById('task-users');
@@ -229,8 +296,19 @@ async function fetchAndRenderTasks() {
         } catch {}
 
         // Viditelnost filtruje server
-        tasks.forEach((task) => {
-            taskList.appendChild(createTaskCard(task, currentUser));
+        const groups = groupNames(tasks);
+        if (groups.length === 0) {
+            tasks.forEach((task) => {
+                taskList.appendChild(createTaskCard(task, currentUser));
+            });
+            return;
+        }
+        // Úkoly bez skupiny jdou až za složky
+        [...groups, ''].forEach((name) => {
+            const inGroup = tasks.filter((task) => (task.group || '') === name);
+            if (inGroup.length) {
+                taskList.appendChild(createFolder(name, inGroup, currentUser));
+            }
         });
     } catch {
         databaseMessage.textContent = 'Nepodařilo se spojit se serverem.';
@@ -251,6 +329,7 @@ taskForm.addEventListener('submit', async (event) => {
 
     const title = document.getElementById('task-title').value.trim();
     const description = document.getElementById('task-description').value.trim();
+    const group = groupInput.value.trim();
     const checkboxes = [...userOptions.querySelectorAll('input')];
     const visibleTo = checkboxes.filter((box) => box.checked).map((box) => box.value);
     // Když se seznam uživatelů nenačetl, úkol neukládat jako viditelný všem
@@ -275,7 +354,7 @@ taskForm.addEventListener('submit', async (event) => {
         const response = await fetch(API_URL, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ title, description, visibility, visibleTo }),
+            body: JSON.stringify({ title, description, visibility, visibleTo, group }),
         });
         if (response.status === 401) {
             window.location.href = '../index.html';
@@ -294,6 +373,7 @@ taskForm.addEventListener('submit', async (event) => {
         }
 
         taskForm.reset();
+        await renderGroupOptions();
         taskMessage.textContent = `Úkol „${data.title}“ byl uložen na server.`;
         taskMessage.classList.add('success');
     } catch {

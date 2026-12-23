@@ -43,6 +43,13 @@
                     <label for="task-description">Popis</label>
                     <textarea id="task-description" rows="4" placeholder="Podrobný popis úkolu"></textarea>
                 </div>
+                <div class="form-group">
+                    <label for="task-visibility">Viditelnost</label>
+                    <select id="task-visibility">
+                        <option value="everyone">Všichni mohou vidět</option>
+                        <option value="creator">Může vidět jen autor</option>
+                    </select>
+                </div>
                 <button type="submit" class="login-btn">Přidat úkol</button>
                 <p id="task-message" class="login-message" role="status" aria-live="polite"></p>
             </form>

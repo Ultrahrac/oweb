@@ -8,5 +8,15 @@
     "username": "Oliver",
     "passwordHash": "52ead4af32d21701a65148b90d7c7fa7:40d9a4327006672fc1da042e5750fad7b77790ce3d8819ad613d0004072fc4f4daac02242db7e31b0bf45184a3faa76fa36a938b4cbab410f44f9222df1eed52",
     "allowedKeys": ["*"]
+  },
+  {
+    "username": "Oskar",
+    "passwordHash": "578a03ba61492289645fc1c31eeefa28:b2ff5fa868cd2318fb2426adb4fd0697c65122a65ea52ee58989c2d585f3e468ac8db74d5eb15aed3481f58e916a64d362a744da64feb7ed6b89537b073aabfe",
+    "allowedKeys": ["*"]
+  },
+  {
+    "username": "Honza",
+    "passwordHash": "43e0cf0d5babaf35cfecda26b7537406:2dc0b6ee03673a9459db04ba826fc071d311146e74a9d43b1a1e87f5d04356ac3d20bf45f194cdd30e37f2eb4cba31d302013a08bac9a3cd96cc1e571b61ee8c",
+    "allowedKeys": ["*"]
   }
 ]

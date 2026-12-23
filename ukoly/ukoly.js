@@ -105,6 +105,9 @@ function createTaskCard(task, currentUser) {
     deleteBtn.type = 'button';
     deleteBtn.className = 'choice-card';
     deleteBtn.textContent = 'Smazat úkol';
+    // Only the creator can delete the task
+    const canDelete = task.createdBy === currentUser;
+    deleteBtn.disabled = !canDelete;
     deleteBtn.addEventListener('click', async () => {
         try {
             const response = await fetch(`${API_URL}/${encodeURIComponent(task.id)}`, {
@@ -125,6 +128,10 @@ function createTaskCard(task, currentUser) {
             databaseMessage.className = 'login-message error';
         }
     });
+    if (!canDelete) {
+        deleteBtn.style.opacity = '0.5';
+        deleteBtn.style.cursor = 'not-allowed';
+    }
     actions.appendChild(deleteBtn);
     card.appendChild(actions);
 
@@ -162,7 +169,17 @@ async function fetchAndRenderTasks() {
                 currentUser = me.username || '';
             }
         } catch {}
-        tasks.forEach((task) => {
+
+        // Filter tasks based on visibility
+        const visibleTasks = tasks.filter((task) => {
+            // Tasks visible to everyone are always shown
+            if (task.visibility === 'everyone') return true;
+            // Tasks visible only to creator are shown only to the creator
+            if (task.visibility === 'creator') return task.createdBy === currentUser;
+            return true;
+        });
+
+        visibleTasks.forEach((task) => {
             taskList.appendChild(createTaskCard(task, currentUser));
         });
     } catch {
@@ -184,6 +201,7 @@ taskForm.addEventListener('submit', async (event) => {
 
     const title = document.getElementById('task-title').value.trim();
     const description = document.getElementById('task-description').value.trim();
+    const visibility = document.getElementById('task-visibility').value;
 
     taskMessage.className = 'login-message';
 
@@ -197,7 +215,7 @@ taskForm.addEventListener('submit', async (event) => {
         const response = await fetch(API_URL, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ title, description }),
+            body: JSON.stringify({ title, description, visibility }),
         });
         if (response.status === 401) {
             window.location.href = '../index.html';

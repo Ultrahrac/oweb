@@ -539,6 +539,7 @@ const server = http.createServer(async (req, res) => {
                 return;
             }
             const session = getSession(req);
+            const visibility = typeof body.visibility === 'string' && body.visibility.trim() ? body.visibility.trim() : 'everyone';
             const newTask = {
                 id: crypto.randomUUID(),
                 title,
@@ -546,6 +547,7 @@ const server = http.createServer(async (req, res) => {
                 createdBy: session.username,
                 createdAt: Date.now(),
                 completedBy: [],
+                visibility,
             };
             const tasks = readTasks();
             tasks.push(newTask);
@@ -621,6 +623,16 @@ const server = http.createServer(async (req, res) => {
                 return;
             }
             const tasks = readTasks();
+            const task = tasks.find((t) => t.id === id);
+            if (!task) {
+                sendJson(res, 404, { error: 'Úkol nenalezen.' });
+                return;
+            }
+            // Only the creator can delete the task
+            if (task.createdBy !== session.username) {
+                sendJson(res, 403, { error: 'Smazat úkol může jen jeho autor.' });
+                return;
+            }
             const updated = tasks.filter((task) => task.id !== id);
             if (updated.length === tasks.length) {
                 sendJson(res, 404, { error: 'Úkol nenalezen.' });

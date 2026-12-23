@@ -73,8 +73,8 @@
   "hotPaths": [
     {
       "path": "kucharka/server.js",
-      "accessCount": 14.63685601986716,
-      "lastAccessed": 1798044337342,
+      "accessCount": 22.759711961543378,
+      "lastAccessed": 1798051865594,
       "type": "file"
     },
     {
@@ -85,8 +85,8 @@
     },
     {
       "path": "index.js",
-      "accessCount": 1,
-      "lastAccessed": 1798037771597,
+      "accessCount": 12.86389970423512,
+      "lastAccessed": 1798051937552,
       "type": "file"
     },
     {
@@ -103,14 +103,14 @@
     },
     {
       "path": "kucharka/kucharka.js",
-      "accessCount": 1,
-      "lastAccessed": 1798037795557,
+      "accessCount": 1.8936257852050544,
+      "lastAccessed": 1798051814586,
       "type": "file"
     },
     {
       "path": "index.html",
-      "accessCount": 1,
-      "lastAccessed": 1798037800008,
+      "accessCount": 8.870851799412243,
+      "lastAccessed": 1798051865733,
       "type": "file"
     },
     {
@@ -133,8 +133,8 @@
     },
     {
       "path": "style.css",
-      "accessCount": 1,
-      "lastAccessed": 1798044280256,
+      "accessCount": 1.9414376789782093,
+      "lastAccessed": 1798051802456,
       "type": "file"
     }
   ],

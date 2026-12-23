@@ -32,10 +32,6 @@
             <h2>Přihlášení</h2>
             <form id="login-form" class="login-form" novalidate>
                 <div class="form-group">
-                    <label for="login-key">Klíč</label>
-                    <input type="text" id="login-key" name="key" placeholder="Zadej klíč" required>
-                </div>
-                <div class="form-group">
                     <label for="login-username">Jméno</label>
                     <input type="text" id="login-username" name="username" placeholder="Zadej jméno" autocomplete="username" required>
                 </div>
@@ -46,6 +42,11 @@
                 <button type="submit" class="login-btn">Přihlásit se</button>
                 <p id="login-message" class="login-message" role="status" aria-live="polite"></p>
             </form>
+            <div id="section-picker" class="login-form" hidden>
+                <p id="section-picker-title" class="login-message info"></p>
+                <div id="section-list" class="section-list"></div>
+                <button type="button" id="section-logout-btn" class="link-back-btn">← Odhlásit se</button>
+            </div>
         </div>
     </section>
 

@@ -335,7 +335,7 @@ const server = http.createServer(async (req, res) => {
     const url = new URL(req.url, `http://localhost:${PORT}`);
     const pathname = url.pathname;
 
-    // POST /api/login - ověření jména, hesla a klíče sekce na serveru
+    // POST /api/login - ověření jména a hesla, vrátí dostupné sekce
     if (req.method === 'POST' && pathname === '/api/login') {
         const ip = getClientIp(req);
         if (isRateLimited(ip)) {
@@ -345,12 +345,11 @@ const server = http.createServer(async (req, res) => {
 
         try {
             const body = await parseJsonBody(req);
-            const key = typeof body.key === 'string' ? body.key.trim().toLowerCase() : '';
             const username = typeof body.username === 'string' ? body.username.trim() : '';
             const password = typeof body.password === 'string' ? body.password : '';
 
-            if (!key || !username || !password) {
-                sendJson(res, 400, { error: 'Vyplň prosím klíč, jméno i heslo.' });
+            if (!username || !password) {
+                sendJson(res, 400, { error: 'Vyplň prosím jméno i heslo.' });
                 return;
             }
 
@@ -367,17 +366,7 @@ const server = http.createServer(async (req, res) => {
                 return;
             }
 
-            const route = ROUTES[key];
-            if (!route) {
-                sendJson(res, 404, { error: `Neznámý klíč sekce „${key}“.` });
-                return;
-            }
-
-            if (!userHasAccess(matchedUser, key)) {
-                sendJson(res, 403, { error: 'Nemáš přístup do této sekce.' });
-                return;
-            }
-
+            // Vytvoř session a vrať dostupné sekce
             loginAttempts.delete(ip);
             const token = crypto.randomBytes(32).toString('hex');
             sessions.set(token, {
@@ -386,7 +375,18 @@ const server = http.createServer(async (req, res) => {
                 expiresAt: Date.now() + SESSION_TTL_MS,
             });
             setSessionCookie(req, res, token);
-            sendJson(res, 200, { ok: true, redirect: route.page });
+
+            // Sestav seznam dostupných sekcí z ROUTES
+            const allowedKeys = matchedUser.allowedKeys;
+            const availableSections = Object.entries(ROUTES)
+                .filter(([key]) => allowedKeys.includes('*') || allowedKeys.includes(key))
+                .map(([key, cfg]) => ({
+                    key,
+                    name: key.charAt(0).toUpperCase() + key.slice(1), // Kucharka, Ukoly
+                    page: cfg.page,
+                }));
+
+            sendJson(res, 200, { ok: true, sections: availableSections, username: matchedUser.username });
         } catch (error) {
             if (error.message === 'INVALID_JSON') {
                 sendJson(res, 400, { error: 'Neplatný JSON.' });

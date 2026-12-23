@@ -5,8 +5,23 @@ const crypto = require('crypto');
 
 const PORT = Number(process.env.PORT) || 3000;
 const ROOT_DIR = path.resolve(__dirname, '..');
-const DATA_FILE = path.join(__dirname, 'recepty.json');
-const TASKS_DATA_FILE = path.join(ROOT_DIR, 'ukoly', 'ukoly.json');
+// Na Railway se data ukládají na připojený disk, lokálně do souborů v projektu
+const DATA_DIR = process.env.RAILWAY_VOLUME_MOUNT_PATH;
+
+function dataFile(repoFile) {
+    if (!DATA_DIR) {
+        return repoFile;
+    }
+    const target = path.join(DATA_DIR, path.basename(repoFile));
+    // Prázdný disk se poprvé naplní obsahem z repozitáře
+    if (!fs.existsSync(target) && fs.existsSync(repoFile)) {
+        fs.copyFileSync(repoFile, target);
+    }
+    return target;
+}
+
+const DATA_FILE = dataFile(path.join(__dirname, 'recepty.json'));
+const TASKS_DATA_FILE = dataFile(path.join(ROOT_DIR, 'ukoly', 'ukoly.json'));
 const USERS_FILE = path.join(ROOT_DIR, 'users.json');
 
 const SESSION_COOKIE = 'oweb_session';

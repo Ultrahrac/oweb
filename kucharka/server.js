@@ -87,6 +87,12 @@ function serveStaticFile(reqPath, res) {
         return;
     }
 
+    // Skryté soubory a složky (.git, .idea, .railway) se neposílají
+    if (decodedPath.split('/').some((part) => part.startsWith('.'))) {
+        sendJson(res, 403, { error: 'Přístup odepřen.' });
+        return;
+    }
+
     const filePath = path.resolve(ROOT_DIR, '.' + decodedPath);
     if (!filePath.startsWith(ROOT_DIR + path.sep) && filePath !== ROOT_DIR) {
         sendJson(res, 403, { error: 'Přístup odepřen.' });

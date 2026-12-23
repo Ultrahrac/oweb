@@ -544,7 +544,7 @@ const server = http.createServer(async (req, res) => {
             }
             const session = getSession(req);
             let visibility = body.visibility;
-            const selectedUser = body.selectedUser || null;
+            let selectedUser = body.selectedUser || null;
             // Validuj viditelnost: může to být username, 'everyone', 'creator' nebo žádný výběr
             const users = loadUsers();
             const validUsernames = users.map((u) => u.username);

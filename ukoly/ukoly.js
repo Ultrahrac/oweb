@@ -50,10 +50,6 @@ function createTaskCard(task, currentUser) {
     title.textContent = task.title;
     header.appendChild(title);
 
-    const meta = document.createElement('span');
-    meta.className = 'recipe-meta';
-    meta.textContent = `Vytvořil: ${task.createdBy || '—'}`;
-    header.appendChild(meta);
     card.appendChild(header);
 
     if (task.description) {

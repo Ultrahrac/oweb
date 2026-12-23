@@ -169,6 +169,67 @@ a:hover {
     box-shadow: 0 0 0 2px rgba(0, 234, 255, 0.25);
 }
 
+.user-picker {
+    margin: 0;
+    padding: 0;
+    border: none;
+    min-width: 0;
+}
+
+.user-picker legend {
+    margin-bottom: 0.35rem;
+    padding: 0;
+    font-size: 16px;
+    color: #BDD9D7;
+}
+
+.user-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 0.6rem;
+}
+
+.form-group .user-option {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    min-height: 46px;
+    padding: 0.6rem 0.9rem;
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(189, 217, 215, 0.35);
+    border-radius: 12px;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+    transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+
+.form-group .user-option:hover,
+.form-group .user-option:focus-within {
+    border-color: #00eaff;
+}
+
+.form-group .user-option:has(input:checked) {
+    background: rgba(0, 234, 255, 0.12);
+    border-color: #00eaff;
+}
+
+.form-group .user-option input {
+    width: 20px;
+    height: 20px;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    flex-shrink: 0;
+    accent-color: #00eaff;
+    cursor: pointer;
+}
+
+.form-group .user-option:has(input:disabled),
+.form-group .user-option input:disabled {
+    cursor: default;
+}
+
 .login-btn {
     margin-top: 0.4rem;
     width: 100%;

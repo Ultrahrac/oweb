@@ -228,6 +228,21 @@ function writeTasks(tasks) {
     fs.writeFileSync(TASKS_DATA_FILE, JSON.stringify(tasks, null, 2) + '\n', 'utf-8');
 }
 
+function canSeeTask(task, username) {
+    if (task.createdBy === username) return true;
+    if (task.visibility === 'creator') return false;
+    if (task.visibility === 'users') {
+        return Array.isArray(task.visibleTo) && task.visibleTo.includes(username);
+    }
+    return true;
+}
+
+function taskUsernames() {
+    return loadUsers()
+        .filter((user) => userHasAccess(user, 'ukoly'))
+        .map((user) => user.username);
+}
+
 function sendJson(res, statusCode, payload) {
     const body = JSON.stringify(payload);
     res.writeHead(statusCode, {
@@ -531,14 +546,28 @@ const server = http.createServer(async (req, res) => {
         }
     }
 
+    // GET /api/users - uživatelé s přístupem k úkolům (jen jména)
+    if (req.method === 'GET' && pathname === '/api/users') {
+        const session = getSession(req);
+        if (!session || !userHasAccess(session, 'ukoly')) {
+            sendJson(res, 401, { error: 'Pro přístup k úkolům se nejdřív přihlas.' });
+            return;
+        }
+        try {
+            sendJson(res, 200, taskUsernames());
+        } catch (error) {
+            console.error('Chyba při čtení uživatelů:', error);
+            sendJson(res, 500, { error: 'Nepodařilo se načíst uživatele.' });
+        }
+        return;
+    }
+
     // GET /api/tasks - seznam úkolů
     if (req.method === 'GET' && pathname === '/api/tasks') {
         try {
             const { username } = getSession(req);
-            // Úkoly „jen autor“ se nikomu jinému neposílají
-            const tasks = readTasks().filter(
-                (task) => task.visibility !== 'creator' || task.createdBy === username
-            );
+            // Úkoly se posílají jen těm, kdo je smí vidět
+            const tasks = readTasks().filter((task) => canSeeTask(task, username));
             sendJson(res, 200, tasks);
         } catch (error) {
             console.error('Chyba při čtení úkolů:', error);
@@ -558,22 +587,16 @@ const server = http.createServer(async (req, res) => {
                 return;
             }
             const session = getSession(req);
-            let visibility = body.visibility;
-            let selectedUser = body.selectedUser || null;
-            // Validuj viditelnost: může to být username, 'everyone', 'creator' nebo žádný výběr
-            const users = loadUsers();
-            const validUsernames = users.map((u) => u.username);
-            // Pokud není viditelnost explicitně nastavena, default na 'everyone'
-            if (!visibility) {
-                visibility = 'everyone';
-            }
-            // Pokud je viditelnost username, ověř že uživatel existuje a má přístup
-            if (visibility !== 'creator' && !validUsernames.includes(visibility)) {
-                visibility = 'everyone';
-            }
-            // Uživatel specifický viditelnost musí být v databázi uživatelů
-            if (selectedUser && !validUsernames.includes(selectedUser)) {
-                selectedUser = null;
+            const visibility = ['creator', 'users'].includes(body.visibility)
+                ? body.visibility
+                : 'everyone';
+            // Autor svůj úkol vidí vždy, ostatní jména musí existovat
+            let visibleTo;
+            if (visibility === 'users') {
+                const requested = Array.isArray(body.visibleTo) ? body.visibleTo : [];
+                visibleTo = taskUsernames().filter(
+                    (name) => name === session.username || requested.includes(name)
+                );
             }
             const newTask = {
                 id: crypto.randomUUID(),
@@ -583,7 +606,7 @@ const server = http.createServer(async (req, res) => {
                 createdAt: Date.now(),
                 completedBy: [],
                 visibility,
-                selectedUser,
+                visibleTo,
             };
             const tasks = readTasks();
             tasks.push(newTask);
@@ -611,7 +634,7 @@ const server = http.createServer(async (req, res) => {
             const session = getSession(req);
             const tasks = readTasks();
             const task = tasks.find((t) => t.id === id);
-            if (!task) {
+            if (!task || !canSeeTask(task, session.username)) {
                 sendJson(res, 404, { error: 'Úkol nenalezen.' });
                 return;
             }
@@ -635,7 +658,7 @@ const server = http.createServer(async (req, res) => {
             const session = getSession(req);
             const tasks = readTasks();
             const task = tasks.find((t) => t.id === id);
-            if (!task) {
+            if (!task || !canSeeTask(task, session.username)) {
                 sendJson(res, 404, { error: 'Úkol nenalezen.' });
                 return;
             }

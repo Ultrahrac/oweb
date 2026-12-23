@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <title>Úkoly</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Oliver Prosický">
+    <link rel="icon" type="image/svg+xml" href="../img/favicon.svg">
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <header>
+        <h1>Úkoly</h1>
+    </header>
+    <main class="kucharka">
+        <section id="view-home" class="kucharka-home">
+            <p class="kucharka-back">
+                <button type="button" id="logout-btn" class="link-back-btn">← Odhlásit se</button>
+            </p>
+            <div class="choice-grid">
+                <button type="button" id="open-create-btn" class="choice-card">
+                    <span class="choice-title">Vytvořit úkol</span>
+                    <span class="choice-desc">Přidej nový úkol do databáze na serveru</span>
+                </button>
+                <button type="button" id="open-database-btn" class="choice-card">
+                    <span class="choice-title">Databáze úkolů</span>
+                    <span class="choice-desc">Prohlížej všechny uložené úkoly</span>
+                </button>
+            </div>
+        </section>
+
+        <section id="view-create" class="recipe-panel" hidden>
+            <p class="kucharka-back">
+                <button type="button" class="link-back-btn" data-back-home>← Zpět na výběr</button>
+            </p>
+            <h2>Vytvořit úkol</h2>
+            <form id="task-form" class="recipe-form">
+                <div class="form-group">
+                    <label for="task-title">Název úkolu</label>
+                    <input type="text" id="task-title" placeholder="Např. Vynést koš" required>
+                </div>
+                <div class="form-group">
+                    <label for="task-description">Popis</label>
+                    <textarea id="task-description" rows="4" placeholder="Podrobný popis úkolu"></textarea>
+                </div>
+                <button type="submit" class="login-btn">Přidat úkol</button>
+                <p id="task-message" class="login-message" role="status" aria-live="polite"></p>
+            </form>
+        </section>
+
+        <section id="view-database" class="recipes-section" hidden>
+            <p class="kucharka-back">
+                <button type="button" class="link-back-btn" data-back-home>← Zpět na výběr</button>
+            </p>
+            <h2>Databáze úkolů</h2>
+            <p id="database-message" class="login-message" role="status" aria-live="polite"></p>
+            <div id="task-list" class="recipe-list"></div>
+        </section>
+    </main>
+
+    <script src="ukoly.js"></script>
+</body>
+</html>

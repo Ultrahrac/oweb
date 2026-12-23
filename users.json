@@ -2,7 +2,7 @@
   {
     "username": "Marta",
     "passwordHash": "dec67ff965d6b68166ffdb5e6df55b74:edbcf060bf9f303e4aa7051747098f7d296b88ff12b666ee35f946cc8602b59f4d2035934b3f7be34c17588de4156ab9cb38898fea4b1e254936ecdc66208f07",
-    "allowedKeys": ["kucharka"]
+    "allowedKeys": ["kucharka", "ukoly"]
   },
   {
     "username": "Oliver",

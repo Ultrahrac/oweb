@@ -1,0 +1,136 @@
+{
+  "version": "1.0.0",
+  "lastScanned": 1798037443166,
+  "projectRoot": "T:\\web\\osobniweb",
+  "techStack": {
+    "languages": [
+      {
+        "name": "JavaScript/TypeScript",
+        "version": null,
+        "confidence": "high",
+        "markers": [
+          "package.json"
+        ]
+      }
+    ],
+    "frameworks": [],
+    "packageManager": "npm",
+    "runtime": null
+  },
+  "build": {
+    "buildCommand": null,
+    "testCommand": "npm test",
+    "lintCommand": null,
+    "devCommand": "npm run start",
+    "scripts": {
+      "start": "node kucharka/server.js",
+      "test": "echo \"Error: no test specified\" && exit 1"
+    }
+  },
+  "conventions": {
+    "namingStyle": null,
+    "importStyle": null,
+    "testPattern": null,
+    "fileOrganization": null
+  },
+  "structure": {
+    "isMonorepo": false,
+    "workspaces": [],
+    "mainDirectories": [],
+    "gitBranches": {
+      "defaultBranch": "master",
+      "branchingStrategy": null
+    }
+  },
+  "customNotes": [],
+  "directoryMap": {
+    "img": {
+      "path": "img",
+      "purpose": null,
+      "fileCount": 8,
+      "lastAccessed": 1798037443078,
+      "keyFiles": [
+        "fac.png",
+        "favicon.svg",
+        "fc.png",
+        "git.png",
+        "icon.png"
+      ]
+    },
+    "kucharka": {
+      "path": "kucharka",
+      "purpose": null,
+      "fileCount": 4,
+      "lastAccessed": 1798037443085,
+      "keyFiles": [
+        "kucharka.html",
+        "kucharka.js",
+        "recepty.json",
+        "server.js"
+      ]
+    }
+  },
+  "hotPaths": [
+    {
+      "path": "kucharka/server.js",
+      "accessCount": 6.984364084614036,
+      "lastAccessed": 1798038350272,
+      "type": "file"
+    },
+    {
+      "path": "package.json",
+      "accessCount": 1,
+      "lastAccessed": 1798037771535,
+      "type": "file"
+    },
+    {
+      "path": "index.js",
+      "accessCount": 1,
+      "lastAccessed": 1798037771597,
+      "type": "file"
+    },
+    {
+      "path": "users.json",
+      "accessCount": 1.9964238816032323,
+      "lastAccessed": 1798038218233,
+      "type": "file"
+    },
+    {
+      "path": "kucharka/kucharka.html",
+      "accessCount": 1,
+      "lastAccessed": 1798037795458,
+      "type": "file"
+    },
+    {
+      "path": "kucharka/kucharka.js",
+      "accessCount": 1,
+      "lastAccessed": 1798037795557,
+      "type": "file"
+    },
+    {
+      "path": "index.html",
+      "accessCount": 1,
+      "lastAccessed": 1798037800008,
+      "type": "file"
+    },
+    {
+      "path": "ukoly/ukoly.json",
+      "accessCount": 1,
+      "lastAccessed": 1798038045224,
+      "type": "file"
+    },
+    {
+      "path": "ukoly/ukoly.html",
+      "accessCount": 1,
+      "lastAccessed": 1798038264490,
+      "type": "file"
+    },
+    {
+      "path": "ukoly/ukoly.js",
+      "accessCount": 1.9996740332877292,
+      "lastAccessed": 1798038353659,
+      "type": "file"
+    }
+  ],
+  "userDirectives": []
+}

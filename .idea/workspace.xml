@@ -4,8 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="6c4b9e47-90f0-4ea6-8eab-f4c4afc044af" name="Changes" comment="nahrani img">
+    <list default="true" id="6c4b9e47-90f0-4ea6-8eab-f4c4afc044af" name="Changes" comment="vytvoreni users.json">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/kucharka/server.js" beforeDir="false" afterPath="$PROJECT_DIR$/kucharka/server.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/users.json" beforeDir="false" afterPath="$PROJECT_DIR$/users.json" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -42,61 +44,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.4383028606580175" />
-      <entry key="MS500" value="1.8479199646331477" />
-      <entry key="S2" value="1.9596071243846331" />
-      <entry key="S5" value="2.002151209097102" />
-      <entry key="S10" value="2.249330696250233" />
-      <entry key="S30" value="3.8073935993175145" />
-      <entry key="S60" value="6.033235258971079" />
-      <entry key="M2" value="10.480718598319873" />
-      <entry key="M5" value="25.177292851418894" />
-      <entry key="M10" value="46.316471549749714" />
-      <entry key="M15" value="63.394112309584216" />
-      <entry key="M30" value="99.42117282975873" />
-      <entry key="H1" value="137.32890259971887" />
-      <entry key="H2" value="172.679606832994" />
-      <entry key="H4" value="206.0140204289427" />
-      <entry key="D1" value="260.2559579919029" />
-      <entry key="W1" value="274.4353351429379" />
+      <entry key="MS100" value="7.544497215634631E-8" />
+      <entry key="MS500" value="0.037859713411099005" />
+      <entry key="S2" value="0.6299774286714871" />
+      <entry key="S5" value="2.0781219541757117" />
+      <entry key="S10" value="3.920952789889542" />
+      <entry key="S30" value="7.4462345443687195" />
+      <entry key="S60" value="10.394483791783106" />
+      <entry key="M2" value="15.24694732001469" />
+      <entry key="M5" value="30.15417771361188" />
+      <entry key="M10" value="51.42523967311768" />
+      <entry key="M15" value="68.59552395765687" />
+      <entry key="M30" value="104.80626374491226" />
+      <entry key="H1" value="142.90800854857196" />
+      <entry key="H2" value="178.41628281331202" />
+      <entry key="H4" value="211.85744332391266" />
+      <entry key="D1" value="266.22310789149765" />
+      <entry key="W1" value="280.43039009045964" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="9.059122965950684E-120" />
-      <entry key="S2" value="1.7348883818878394E-30" />
-      <entry key="S5" value="1.2465468783409451E-12" />
-      <entry key="S10" value="1.1164886378019928E-6" />
-      <entry key="S30" value="0.010374242458245793" />
-      <entry key="S60" value="0.10219862793401725" />
-      <entry key="M2" value="0.339435484257305" />
-      <entry key="M5" value="0.98849923549113" />
-      <entry key="M10" value="1.9781289847189547" />
-      <entry key="M15" value="2.8042546177439913" />
-      <entry key="M30" value="4.613716339772279" />
-      <entry key="H1" value="6.549850795373156" />
-      <entry key="H2" value="8.523160744171212" />
-      <entry key="H4" value="10.860709113570119" />
-      <entry key="D1" value="15.46310351976712" />
-      <entry key="W1" value="16.76215608783574" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0000000000001452" />
+      <entry key="S10" value="1.000000381212827" />
+      <entry key="S30" value="1.0072509369091889" />
+      <entry key="S60" value="1.0854405295724967" />
+      <entry key="M2" value="1.3103606653412219" />
+      <entry key="M5" value="1.9537182891102804" />
+      <entry key="M10" value="2.943016520320075" />
+      <entry key="M15" value="3.77097134548356" />
+      <entry key="M30" value="5.586254863176945" />
+      <entry key="H1" value="7.530328894672836" />
+      <entry key="H2" value="9.510449579555585" />
+      <entry key="H4" value="11.852607437700659" />
+      <entry key="D1" value="16.461180440782734" />
+      <entry key="W1" value="17.761858266746376" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9680475863130111" />
-      <entry key="MS500" value="1.66204726965483" />
-      <entry key="S2" value="1.9056162868548499" />
-      <entry key="S5" value="1.977195665431543" />
-      <entry key="S10" value="2.2166193505729317" />
-      <entry key="S30" value="3.7644474681847604" />
-      <entry key="S60" value="6.082993618466515" />
-      <entry key="M2" value="10.768566612272581" />
-      <entry key="M5" value="26.109117890497735" />
-      <entry key="M10" value="48.236478014019966" />
-      <entry key="M15" value="66.14067339826404" />
-      <entry key="M30" value="103.98211971757628" />
-      <entry key="H1" value="143.8383697909022" />
-      <entry key="H2" value="181.17582530523805" />
-      <entry key="H4" value="216.8578559040403" />
-      <entry key="D1" value="275.7152470882338" />
-      <entry key="W1" value="291.1969072820764" />
+      <entry key="MS100" value="8.909996248307056E-8" />
+      <entry key="MS500" value="0.04045196386511905" />
+      <entry key="S2" value="0.8235064804725182" />
+      <entry key="S5" value="2.5908748945651334" />
+      <entry key="S10" value="4.626572402563748" />
+      <entry key="S30" value="8.31060416209013" />
+      <entry key="S60" value="11.38170908306155" />
+      <entry key="M2" value="16.482546376948964" />
+      <entry key="M5" value="32.04207940221343" />
+      <entry key="M10" value="54.30558038663962" />
+      <entry key="M15" value="72.30575948122753" />
+      <entry key="M30" value="110.33819785584724" />
+      <entry key="H1" value="150.39714103980452" />
+      <entry key="H2" value="187.89936360335207" />
+      <entry key="H4" value="223.6929563317892" />
+      <entry key="D1" value="282.68043548275875" />
+      <entry key="W1" value="298.1916588615748" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -113,6 +115,7 @@
     "DefaultHtmlFileTemplate": "HTML File",
     "JavaScript Debug.index.html.executor": "Debug",
     "JavaScript Debug.kucharka.html.executor": "Debug",
+    "JavaScript Debug.ukoly.html.executor": "Debug",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "Node.js.server.js.executor": "Debug",
     "RunOnceActivity.MCP Project settings loaded": "true",
@@ -159,7 +162,7 @@
       <workItem from="1794235968878" duration="1401000" />
       <workItem from="1795445163675" duration="53000" />
       <workItem from="1797681918370" duration="7000" />
-      <workItem from="1798032682678" duration="3335000" />
+      <workItem from="1798032682678" duration="5238000" />
     </task>
     <task id="LOCAL-00001" summary="start">
       <option name="closed" value="true" />
@@ -201,7 +204,15 @@
       <option name="project" value="LOCAL" />
       <updated>1794318743332</updated>
     </task>
-    <option name="localTasksCounter" value="6" />
+    <task id="LOCAL-00006" summary="vytvoreni users.json">
+      <option name="closed" value="true" />
+      <created>1798036887477</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1798036887477</updated>
+    </task>
+    <option name="localTasksCounter" value="7" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -224,6 +235,7 @@
     <MESSAGE value="pridani kontaktu" />
     <MESSAGE value="pridani ig link" />
     <MESSAGE value="test push" />
-    <option name="LAST_COMMIT_MESSAGE" value="test push" />
+    <MESSAGE value="vytvoreni users.json" />
+    <option name="LAST_COMMIT_MESSAGE" value="vytvoreni users.json" />
   </component>
 </project>

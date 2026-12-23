@@ -6,6 +6,7 @@ const crypto = require('crypto');
 const PORT = Number(process.env.PORT) || 3000;
 const ROOT_DIR = path.resolve(__dirname, '..');
 const DATA_FILE = path.join(__dirname, 'recepty.json');
+const TASKS_DATA_FILE = path.join(ROOT_DIR, 'ukoly', 'ukoly.json');
 const USERS_FILE = path.join(ROOT_DIR, 'users.json');
 
 const SESSION_COOKIE = 'oweb_session';
@@ -19,6 +20,10 @@ const ROUTES = {
         page: 'kucharka/kucharka.html',
         prefix: '/kucharka/',
     },
+    ukoly: {
+        page: 'ukoly/ukoly.html',
+        prefix: '/ukoly/',
+    },
     // Další sekce můžeš přidat například takto:
     // nakup: { page: 'nakup/nakup.html', prefix: '/nakup/' },
     // kalendar: { page: 'kalendar/kalendar.html', prefix: '/kalendar/' },
@@ -28,6 +33,7 @@ const BLOCKED_FILES = new Set([
     '/users.json',
     '/kucharka/server.js',
     '/kucharka/recepty.json',
+    '/ukoly/ukoly.json',
 ]);
 
 const MIME_TYPES = {
@@ -191,6 +197,20 @@ function readRecipes() {
 
 function writeRecipes(recipes) {
     fs.writeFileSync(DATA_FILE, JSON.stringify(recipes, null, 2) + '\n', 'utf-8');
+}
+
+function readTasks() {
+    if (!fs.existsSync(TASKS_DATA_FILE)) {
+        fs.writeFileSync(TASKS_DATA_FILE, '[]\n', 'utf-8');
+        return [];
+    }
+    const raw = fs.readFileSync(TASKS_DATA_FILE, 'utf-8');
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+}
+
+function writeTasks(tasks) {
+    fs.writeFileSync(TASKS_DATA_FILE, JSON.stringify(tasks, null, 2) + '\n', 'utf-8');
 }
 
 function sendJson(res, statusCode, payload) {
@@ -484,6 +504,145 @@ const server = http.createServer(async (req, res) => {
             console.error('Chyba při mazání receptu:', error);
             sendJson(res, 500, { error: 'Nepodařilo se smazat recept.' });
         }
+        return;
+    }
+
+    // Ochrana API úkolů
+    if (pathname === '/api/tasks' || pathname.startsWith('/api/tasks/')) {
+        const session = getSession(req);
+        if (!session || !userHasAccess(session, 'ukoly')) {
+            sendJson(res, 401, { error: 'Pro přístup k úkolům se nejdřív přihlas.' });
+            return;
+        }
+    }
+
+    // GET /api/tasks - seznam úkolů
+    if (req.method === 'GET' && pathname === '/api/tasks') {
+        try {
+            const tasks = readTasks();
+            sendJson(res, 200, tasks);
+        } catch (error) {
+            console.error('Chyba při čtení úkolů:', error);
+            sendJson(res, 500, { error: 'Nepodařilo se načíst úkoly.' });
+        }
+        return;
+    }
+
+    // POST /api/tasks - vytvoření nového úkolu
+    if (req.method === 'POST' && pathname === '/api/tasks') {
+        try {
+            const body = await parseJsonBody(req);
+            const title = typeof body.title === 'string' ? body.title.trim() : '';
+            const description = typeof body.description === 'string' ? body.description.trim() : '';
+            if (!title) {
+                sendJson(res, 400, { error: 'Vyplň prosím název úkolu.' });
+                return;
+            }
+            const session = getSession(req);
+            const newTask = {
+                id: crypto.randomUUID(),
+                title,
+                description,
+                createdBy: session.username,
+                createdAt: Date.now(),
+                completedBy: [],
+            };
+            const tasks = readTasks();
+            tasks.push(newTask);
+            writeTasks(tasks);
+            sendJson(res, 201, newTask);
+        } catch (error) {
+            if (error.message === 'INVALID_JSON') {
+                sendJson(res, 400, { error: 'Neplatný JSON.' });
+                return;
+            }
+            if (error.message === 'PAYLOAD_TOO_LARGE') {
+                sendJson(res, 413, { error: 'Úkol je příliš velký.' });
+                return;
+            }
+            console.error('Chyba při ukládání úkolu:', error);
+            sendJson(res, 500, { error: 'Nepodařilo se uložit úkol.' });
+        }
+        return;
+    }
+
+    // POST /api/tasks/:id/complete - označení úkolu jako splněného
+    if (req.method === 'POST' && pathname.match(/^\/api\/tasks\/[^/]+\/complete$/)) {
+        try {
+            const id = decodeURIComponent(pathname.split('/')[3]);
+            const session = getSession(req);
+            const tasks = readTasks();
+            const task = tasks.find((t) => t.id === id);
+            if (!task) {
+                sendJson(res, 404, { error: 'Úkol nenalezen.' });
+                return;
+            }
+            if (!Array.isArray(task.completedBy)) task.completedBy = [];
+            if (!task.completedBy.includes(session.username)) {
+                task.completedBy.push(session.username);
+            }
+            writeTasks(tasks);
+            sendJson(res, 200, task);
+        } catch (error) {
+            console.error('Chyba při označování úkolu:', error);
+            sendJson(res, 500, { error: 'Nepodařilo se označit úkol.' });
+        }
+        return;
+    }
+
+    // POST /api/tasks/:id/uncomplete - zrušení označení
+    if (req.method === 'POST' && pathname.match(/^\/api\/tasks\/[^/]+\/uncomplete$/)) {
+        try {
+            const id = decodeURIComponent(pathname.split('/')[3]);
+            const session = getSession(req);
+            const tasks = readTasks();
+            const task = tasks.find((t) => t.id === id);
+            if (!task) {
+                sendJson(res, 404, { error: 'Úkol nenalezen.' });
+                return;
+            }
+            if (!Array.isArray(task.completedBy)) task.completedBy = [];
+            task.completedBy = task.completedBy.filter((u) => u !== session.username);
+            writeTasks(tasks);
+            sendJson(res, 200, task);
+        } catch (error) {
+            console.error('Chyba při rušení označení úkolu:', error);
+            sendJson(res, 500, { error: 'Nepodařilo se zrušit označení.' });
+        }
+        return;
+    }
+
+    // DELETE /api/tasks/:id - smazání úkolu
+    if (req.method === 'DELETE' && pathname.startsWith('/api/tasks/')) {
+        try {
+            const id = decodeURIComponent(pathname.slice('/api/tasks/'.length));
+            if (!id) {
+                sendJson(res, 400, { error: 'Chybí ID úkolu.' });
+                return;
+            }
+            const tasks = readTasks();
+            const updated = tasks.filter((task) => task.id !== id);
+            if (updated.length === tasks.length) {
+                sendJson(res, 404, { error: 'Úkol nenalezen.' });
+                return;
+            }
+            writeTasks(updated);
+            sendJson(res, 200, { ok: true, id });
+        } catch (error) {
+            console.error('Chyba při mazání úkolu:', error);
+            sendJson(res, 500, { error: 'Nepodařilo se smazat úkol.' });
+        }
+        return;
+    }
+
+    // GET /api/me - informace o přihlášeném uživateli
+    if (req.method === 'GET' && pathname === '/api/me') {
+        const session = getSession(req);
+        if (!session) {
+            sendJson(res, 401, { error: 'Nejsi přihlášený.' });
+            return;
+        }
+        sendJson(res, 200, { username: session.username, allowedKeys: session.allowedKeys });
         return;
     }
 

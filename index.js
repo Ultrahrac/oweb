@@ -2,7 +2,7 @@
 // (Kdokoliv na webu ale může soubor index.js zobrazit v prohlížeči, takže nepoužívej citlivá hesla.)
 const USERS = [
     {
-        key: '125',
+        key: 'kucharka',
         username: 'Marta',
         password: 'Slunicko',
     },

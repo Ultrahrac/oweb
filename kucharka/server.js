@@ -6,6 +6,29 @@ const crypto = require('crypto');
 const PORT = Number(process.env.PORT) || 3000;
 const ROOT_DIR = path.resolve(__dirname, '..');
 const DATA_FILE = path.join(__dirname, 'recepty.json');
+const USERS_FILE = path.join(__dirname, 'users.json');
+
+const SESSION_COOKIE = 'oweb_session';
+const SESSION_TTL_MS = 24 * 60 * 60 * 1000; // 24 hodin
+const LOGIN_WINDOW_MS = 5 * 60 * 1000; // 5 minut
+const MAX_FAILED_LOGINS = 10;
+
+// Mapa klíčů sekcí -> cílová stránka a chráněná cesta
+const ROUTES = {
+    kucharka: {
+        page: 'kucharka/kucharka.html',
+        prefix: '/kucharka/',
+    },
+    // Další sekce můžeš přidat například takto:
+    // nakup: { page: 'nakup/nakup.html', prefix: '/nakup/' },
+    // kalendar: { page: 'kalendar/kalendar.html', prefix: '/kalendar/' },
+};
+
+const BLOCKED_FILES = new Set([
+    '/kucharka/server.js',
+    '/kucharka/users.json',
+    '/kucharka/recepty.json',
+]);
 
 const MIME_TYPES = {
     '.html': 'text/html; charset=utf-8',
@@ -19,6 +42,142 @@ const MIME_TYPES = {
     '.svg': 'image/svg+xml',
     '.ico': 'image/x-icon',
 };
+
+const sessions = new Map();
+const loginAttempts = new Map();
+
+function loadUsers() {
+    if (process.env.USERS_JSON) {
+        const parsed = JSON.parse(process.env.USERS_JSON);
+        return Array.isArray(parsed) ? parsed : [];
+    }
+    if (!fs.existsSync(USERS_FILE)) {
+        return [];
+    }
+    const raw = fs.readFileSync(USERS_FILE, 'utf-8');
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+}
+
+function verifyPassword(password, storedHash) {
+    if (typeof password !== 'string' || typeof storedHash !== 'string') {
+        return false;
+    }
+    const parts = storedHash.split(':');
+    if (parts.length !== 2) {
+        return false;
+    }
+    const [salt, keyHex] = parts;
+    const expected = Buffer.from(keyHex, 'hex');
+    const derived = crypto.scryptSync(password, salt, expected.length);
+    if (expected.length !== derived.length) {
+        return false;
+    }
+    return crypto.timingSafeEqual(expected, derived);
+}
+
+function userHasAccess(user, routeKey) {
+    if (!user || !Array.isArray(user.allowedKeys)) {
+        return false;
+    }
+    return user.allowedKeys.includes('*') || user.allowedKeys.includes(routeKey);
+}
+
+function parseCookies(cookieHeader) {
+    const cookies = {};
+    if (!cookieHeader) {
+        return cookies;
+    }
+    for (const part of cookieHeader.split(';')) {
+        const idx = part.indexOf('=');
+        if (idx === -1) continue;
+        const name = part.slice(0, idx).trim();
+        const value = part.slice(idx + 1).trim();
+        cookies[name] = decodeURIComponent(value);
+    }
+    return cookies;
+}
+
+function getSession(req) {
+    const cookies = parseCookies(req.headers.cookie);
+    const token = cookies[SESSION_COOKIE];
+    if (!token) {
+        return null;
+    }
+    const session = sessions.get(token);
+    if (!session) {
+        return null;
+    }
+    if (Date.now() > session.expiresAt) {
+        sessions.delete(token);
+        return null;
+    }
+    return { token, ...session };
+}
+
+function isHttpsRequest(req) {
+    const proto = req.headers['x-forwarded-proto'];
+    if (typeof proto === 'string') {
+        return proto.split(',')[0].trim() === 'https';
+    }
+    return Boolean(req.socket && req.socket.encrypted);
+}
+
+function setSessionCookie(req, res, token) {
+    const attrs = [
+        `${SESSION_COOKIE}=${encodeURIComponent(token)}`,
+        'Path=/',
+        'HttpOnly',
+        'SameSite=Lax',
+        `Max-Age=${Math.floor(SESSION_TTL_MS / 1000)}`,
+    ];
+    if (isHttpsRequest(req)) {
+        attrs.push('Secure');
+    }
+    res.setHeader('Set-Cookie', attrs.join('; '));
+}
+
+function clearSessionCookie(req, res) {
+    const attrs = [
+        `${SESSION_COOKIE}=`,
+        'Path=/',
+        'HttpOnly',
+        'SameSite=Lax',
+        'Max-Age=0',
+    ];
+    if (isHttpsRequest(req)) {
+        attrs.push('Secure');
+    }
+    res.setHeader('Set-Cookie', attrs.join('; '));
+}
+
+function getClientIp(req) {
+    const forwarded = req.headers['x-forwarded-for'];
+    if (typeof forwarded === 'string' && forwarded.length > 0) {
+        return forwarded.split(',')[0].trim();
+    }
+    return req.socket?.remoteAddress || 'unknown';
+}
+
+function isRateLimited(ip) {
+    const entry = loginAttempts.get(ip);
+    if (!entry) return false;
+    if (Date.now() > entry.resetAt) {
+        loginAttempts.delete(ip);
+        return false;
+    }
+    return entry.count >= MAX_FAILED_LOGINS;
+}
+
+function recordFailedLogin(ip) {
+    const now = Date.now();
+    const entry = loginAttempts.get(ip);
+    if (!entry || now > entry.resetAt) {
+        loginAttempts.set(ip, { count: 1, resetAt: now + LOGIN_WINDOW_MS });
+        return;
+    }
+    entry.count += 1;
+}
 
 function readRecipes() {
     if (!fs.existsSync(DATA_FILE)) {
@@ -71,7 +230,16 @@ function parseJsonBody(req) {
     });
 }
 
-function serveStaticFile(reqPath, res) {
+function getProtectedRouteKey(decodedPath) {
+    for (const [key, cfg] of Object.entries(ROUTES)) {
+        if (decodedPath.startsWith(cfg.prefix)) {
+            return key;
+        }
+    }
+    return null;
+}
+
+function serveStaticFile(req, reqPath, res) {
     const normalizedPath = reqPath === '/' ? '/index.html' : reqPath;
     let decodedPath;
     try {
@@ -81,22 +249,46 @@ function serveStaticFile(reqPath, res) {
         return;
     }
 
-    // Zabraň přímému čtení server.js a souboru mimo kořen projektu
-    if (decodedPath === '/kucharka/server.js') {
+    if (decodedPath.includes('\0')) {
+        sendJson(res, 400, { error: 'Neplatná URL adresa.' });
+        return;
+    }
+
+    // Normalizuj cestu dříve, než se kontrolují blokované a chráněné soubory
+    const sanitized = decodedPath.replace(/\\/g, '/').replace(/^\/+/, '');
+    const filePath = path.resolve(ROOT_DIR, sanitized);
+    if (!filePath.startsWith(ROOT_DIR + path.sep) && filePath !== ROOT_DIR) {
+        sendJson(res, 403, { error: 'Přístup odepřen.' });
+        return;
+    }
+
+    const relPath = '/' + path.relative(ROOT_DIR, filePath).replace(/\\/g, '/');
+
+    // Zabraň přímému čtení serverových a datových souborů
+    if (BLOCKED_FILES.has(relPath)) {
         sendJson(res, 403, { error: 'Přístup odepřen.' });
         return;
     }
 
     // Skryté soubory a složky (.git, .idea, .railway) se neposílají
-    if (decodedPath.split('/').some((part) => part.startsWith('.'))) {
+    if (relPath.split('/').some((part) => part.startsWith('.'))) {
         sendJson(res, 403, { error: 'Přístup odepřen.' });
         return;
     }
 
-    const filePath = path.resolve(ROOT_DIR, '.' + decodedPath);
-    if (!filePath.startsWith(ROOT_DIR + path.sep) && filePath !== ROOT_DIR) {
-        sendJson(res, 403, { error: 'Přístup odepřen.' });
-        return;
+    // Chráněné sekce vyžadují platnou session s oprávněním pro daný klíč
+    const routeKey = getProtectedRouteKey(relPath);
+    if (routeKey) {
+        const session = getSession(req);
+        if (!session || !userHasAccess(session, routeKey)) {
+            if (relPath.endsWith('.html')) {
+                res.writeHead(302, { Location: '/index.html' });
+                res.end();
+                return;
+            }
+            sendJson(res, 401, { error: 'Nejsi přihlášený.' });
+            return;
+        }
     }
 
     fs.stat(filePath, (err, stats) => {
@@ -108,7 +300,13 @@ function serveStaticFile(reqPath, res) {
 
         const ext = path.extname(filePath).toLowerCase();
         const contentType = MIME_TYPES[ext] || 'application/octet-stream';
-        res.writeHead(200, { 'Content-Type': contentType });
+        res.writeHead(200, {
+            'Content-Type': contentType,
+            'Cache-Control': routeKey ? 'no-store' : 'public, max-age=60',
+            'X-Content-Type-Options': 'nosniff',
+            'X-Frame-Options': 'DENY',
+            'Referrer-Policy': 'same-origin',
+        });
         fs.createReadStream(filePath).pipe(res);
     });
 }
@@ -116,6 +314,93 @@ function serveStaticFile(reqPath, res) {
 const server = http.createServer(async (req, res) => {
     const url = new URL(req.url, `http://localhost:${PORT}`);
     const pathname = url.pathname;
+
+    // POST /api/login - ověření jména, hesla a klíče sekce na serveru
+    if (req.method === 'POST' && pathname === '/api/login') {
+        const ip = getClientIp(req);
+        if (isRateLimited(ip)) {
+            sendJson(res, 429, { error: 'Příliš mnoho pokusů. Zkus to prosím za pár minut.' });
+            return;
+        }
+
+        try {
+            const body = await parseJsonBody(req);
+            const key = typeof body.key === 'string' ? body.key.trim().toLowerCase() : '';
+            const username = typeof body.username === 'string' ? body.username.trim() : '';
+            const password = typeof body.password === 'string' ? body.password : '';
+
+            if (!key || !username || !password) {
+                sendJson(res, 400, { error: 'Vyplň prosím klíč, jméno i heslo.' });
+                return;
+            }
+
+            const users = loadUsers();
+            const matchedUser = users.find(
+                (user) =>
+                    user.username === username &&
+                    verifyPassword(password, user.passwordHash)
+            );
+
+            if (!matchedUser) {
+                recordFailedLogin(ip);
+                sendJson(res, 401, { error: 'Neplatné jméno nebo heslo.' });
+                return;
+            }
+
+            const route = ROUTES[key];
+            if (!route) {
+                sendJson(res, 404, { error: `Neznámý klíč sekce „${key}“.` });
+                return;
+            }
+
+            if (!userHasAccess(matchedUser, key)) {
+                sendJson(res, 403, { error: 'Nemáš přístup do této sekce.' });
+                return;
+            }
+
+            loginAttempts.delete(ip);
+            const token = crypto.randomBytes(32).toString('hex');
+            sessions.set(token, {
+                username: matchedUser.username,
+                allowedKeys: matchedUser.allowedKeys,
+                expiresAt: Date.now() + SESSION_TTL_MS,
+            });
+            setSessionCookie(req, res, token);
+            sendJson(res, 200, { ok: true, redirect: route.page });
+        } catch (error) {
+            if (error.message === 'INVALID_JSON') {
+                sendJson(res, 400, { error: 'Neplatný JSON.' });
+                return;
+            }
+            if (error.message === 'PAYLOAD_TOO_LARGE') {
+                sendJson(res, 413, { error: 'Požadavek je příliš velký.' });
+                return;
+            }
+            console.error('Chyba při přihlášení:', error);
+            sendJson(res, 500, { error: 'Chyba serveru při přihlášení.' });
+        }
+        return;
+    }
+
+    // POST /api/logout - odhlášení a smazání session
+    if (req.method === 'POST' && pathname === '/api/logout') {
+        const session = getSession(req);
+        if (session) {
+            sessions.delete(session.token);
+        }
+        clearSessionCookie(req, res);
+        sendJson(res, 200, { ok: true });
+        return;
+    }
+
+    // Ochrana API kuchařky
+    if (pathname === '/api/recipes' || pathname.startsWith('/api/recipes/')) {
+        const session = getSession(req);
+        if (!session || !userHasAccess(session, 'kucharka')) {
+            sendJson(res, 401, { error: 'Pro přístup do kuchařky se nejdřív přihlas.' });
+            return;
+        }
+    }
 
     // GET /api/recipes - seznam receptů
     if (req.method === 'GET' && pathname === '/api/recipes') {
@@ -204,7 +489,7 @@ const server = http.createServer(async (req, res) => {
 
     // Ostatní GET požadavky: statické soubory webu
     if (req.method === 'GET') {
-        serveStaticFile(pathname, res);
+        serveStaticFile(req, pathname, res);
         return;
     }
 
@@ -213,5 +498,4 @@ const server = http.createServer(async (req, res) => {
 
 server.listen(PORT, () => {
     console.log(`Server běží na http://localhost:${PORT}`);
-    console.log(`Kuchařka je dostupná na http://localhost:${PORT}/kucharka/kucharka.html`);
 });

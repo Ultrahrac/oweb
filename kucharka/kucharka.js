@@ -28,6 +28,17 @@ document.querySelectorAll('[data-back-home]').forEach((btn) => {
     btn.addEventListener('click', () => showView('home'));
 });
 
+const logoutBtn = document.getElementById('logout-btn');
+if (logoutBtn) {
+    logoutBtn.addEventListener('click', async () => {
+        try {
+            await fetch('/api/logout', { method: 'POST' });
+        } finally {
+            window.location.href = '../index.html';
+        }
+    });
+}
+
 function createRecipeCard(recipe) {
     const card = document.createElement('article');
     card.className = 'recipe-card';
@@ -78,12 +89,18 @@ function createRecipeCard(recipe) {
             const response = await fetch(`${API_URL}/${encodeURIComponent(recipe.id)}`, {
                 method: 'DELETE',
             });
+            if (response.status === 401) {
+                window.location.href = '../index.html';
+                return;
+            }
             if (!response.ok) {
-                throw new Error('DELETE_FAILED');
+                databaseMessage.textContent = `Nepodařilo se smazat recept (HTTP ${response.status}).`;
+                databaseMessage.className = 'login-message error';
+                return;
             }
             await fetchAndRenderRecipes();
         } catch {
-            databaseMessage.textContent = 'Nepodařilo se smazat recept. Zkontroluj, jestli běží server.';
+            databaseMessage.textContent = 'Nepodařilo se spojit se serverem.';
             databaseMessage.className = 'login-message error';
         }
     });
@@ -99,8 +116,14 @@ async function fetchAndRenderRecipes() {
 
     try {
         const response = await fetch(API_URL);
+        if (response.status === 401) {
+            window.location.href = '../index.html';
+            return;
+        }
         if (!response.ok) {
-            throw new Error('LOAD_FAILED');
+            databaseMessage.textContent = `Nepodařilo se načíst recepty (HTTP ${response.status}).`;
+            databaseMessage.className = 'login-message error';
+            return;
         }
         const recipes = await response.json();
 
@@ -114,7 +137,7 @@ async function fetchAndRenderRecipes() {
             recipeList.appendChild(createRecipeCard(recipe));
         });
     } catch {
-        databaseMessage.textContent = 'Nepodařilo se načíst recepty ze serveru. Spusť server příkazem „npm start“ a otevři http://localhost:3000.';
+        databaseMessage.textContent = 'Nepodařilo se spojit se serverem.';
         databaseMessage.className = 'login-message error';
     }
 }
@@ -145,10 +168,19 @@ recipeForm.addEventListener('submit', async (event) => {
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ title, time, servings, ingredients, steps }),
         });
-        const data = await response.json();
+        if (response.status === 401) {
+            window.location.href = '../index.html';
+            return;
+        }
+        let data = {};
+        try {
+            data = await response.json();
+        } catch {
+            // Ne-JSON odpověď
+        }
 
         if (!response.ok) {
-            recipeMessage.textContent = data.error || 'Nepodařilo se uložit recept.';
+            recipeMessage.textContent = data.error || `Nepodařilo se uložit recept (HTTP ${response.status}).`;
             recipeMessage.classList.add('error');
             return;
         }
@@ -157,7 +189,7 @@ recipeForm.addEventListener('submit', async (event) => {
         recipeMessage.textContent = `Recept „${data.title}“ byl uložen na server.`;
         recipeMessage.classList.add('success');
     } catch {
-        recipeMessage.textContent = 'Server neběží — spusť ho příkazem „npm start“ a otevři http://localhost:3000.';
+        recipeMessage.textContent = 'Nepodařilo se spojit se serverem.';
         recipeMessage.classList.add('error');
     }
 });

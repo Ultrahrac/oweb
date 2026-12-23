@@ -1,0 +1,12 @@
+[
+  {
+    "username": "Marta",
+    "passwordHash": "dec67ff965d6b68166ffdb5e6df55b74:edbcf060bf9f303e4aa7051747098f7d296b88ff12b666ee35f946cc8602b59f4d2035934b3f7be34c17588de4156ab9cb38898fea4b1e254936ecdc66208f07",
+    "allowedKeys": ["kucharka"]
+  },
+  {
+    "username": "Oliver",
+    "passwordHash": "52ead4af32d21701a65148b90d7c7fa7:40d9a4327006672fc1da042e5750fad7b77790ce3d8819ad613d0004072fc4f4daac02242db7e31b0bf45184a3faa76fa36a938b4cbab410f44f9222df1eed52",
+    "allowedKeys": ["*"]
+  }
+]

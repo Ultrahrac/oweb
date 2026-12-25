@@ -4,6 +4,11 @@
     box-sizing: border-box;
 }
 
+[hidden],
+.hidden {
+    display: none !important;
+}
+
 body {
     min-height: 100vh;
     min-height: 100svh;
@@ -231,6 +236,9 @@ a:hover {
 }
 
 .login-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     margin-top: 0.4rem;
     width: 100%;
     min-height: 48px;
@@ -242,17 +250,36 @@ a:hover {
     background-color: #BDD9D7;
     border: none;
     border-radius: 12px;
+    text-align: center;
     cursor: pointer;
     transition: transform 0.15s, background-color 0.2s;
 }
 
 .login-btn:hover {
+    color: #03363D;
     background-color: #d6ebe9;
     transform: translateY(-1px);
 }
 
 .login-btn:active {
     transform: translateY(0);
+}
+
+.login-btn.secondary {
+    background-color: transparent;
+    color: #00eaff;
+    border: 1px solid rgba(0, 234, 255, 0.5);
+}
+
+.login-btn.secondary:hover {
+    background: rgba(0, 234, 255, 0.1);
+    color: #00eaff;
+}
+
+.download-form-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
 }
 
 .install-link {

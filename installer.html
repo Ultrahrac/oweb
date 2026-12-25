@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <title>Instalační soubor</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -11,10 +12,11 @@
         <h1>Oliver Prosický</h1>
     </header>
     <section class="kontakty">
-        <div>
+        <div class="login-column">
             <h2>Stažení installeru</h2>
-            <div class="login-column">
-                <form id="download-form" class="login-form" novalidate>
+            <div class="login-form">
+                <p id="download-instructions" class="login-message info">Pro stažení installeru se přihlas.</p>
+                <form id="download-form" class="download-form-fields" novalidate>
                     <div class="form-group">
                         <label for="download-username">Jméno</label>
                         <input type="text" id="download-username" name="username" placeholder="Zadej jméno" autocomplete="username" required>
@@ -24,16 +26,57 @@
                         <input type="password" id="download-password" name="password" placeholder="Zadej heslo" autocomplete="current-password" required>
                     </div>
                     <button type="submit" class="login-btn">Přihlásit se a stáhnout</button>
-                    <p id="login-message" class="login-message" role="status" aria-live="polite"></p>
                 </form>
+                <p id="download-message" class="login-message" role="status" aria-live="polite"></p>
+                <a id="download-link" class="login-btn secondary" href="/api/download/file" download="AetherBrowser-Setup-1.5.exe" hidden>Stáhnout installer</a>
+                <a class="link-back-btn" href="index.html">← Zpět na úvodní stránku</a>
             </div>
+            <a class="install-link" href="https://github.com/Ultrahrac/Aether" target="_blank" rel="noopener noreferrer">Nainstalovat prohlížeč Aether</a>
         </div>
     </section>
 
-    <script src="index.js"></script>
     <script>
-        // Handle download form submission
         const downloadForm = document.getElementById('download-form');
+        const downloadInstructions = document.getElementById('download-instructions');
+        const downloadMessage = document.getElementById('download-message');
+        const downloadLink = document.getElementById('download-link');
+
+        function showDownloadReady(fileUrl, instructions, filename) {
+            if (downloadForm) {
+                downloadForm.hidden = true;
+            }
+            if (downloadInstructions) {
+                downloadInstructions.textContent = instructions || 'Klikni na tlačítko níže pro stažení installeru.';
+                downloadInstructions.className = 'login-message info';
+            }
+            if (downloadLink) {
+                downloadLink.href = fileUrl || '/api/download/file';
+                if (filename) {
+                    downloadLink.setAttribute('download', filename);
+                }
+                downloadLink.hidden = false;
+            }
+        }
+
+        async function checkSession() {
+            try {
+                const response = await fetch('/api/me', { cache: 'no-store' });
+                if (!response.ok) {
+                    return;
+                }
+                const dlResponse = await fetch('/api/download', { method: 'POST' });
+                if (!dlResponse.ok) {
+                    return;
+                }
+                const data = await dlResponse.json();
+                showDownloadReady(data.fileUrl, data.instructions, data.filename);
+            } catch {
+                // Necháme zobrazený přihlašovací formulář
+            }
+        }
+
+        checkSession();
+
         if (downloadForm) {
             downloadForm.addEventListener('submit', async (event) => {
                 event.preventDefault();
@@ -41,12 +84,12 @@
                 const username = document.getElementById('download-username').value.trim();
                 const password = document.getElementById('download-password').value;
 
-                const loginMessage = document.getElementById('login-message');
-                loginMessage.className = 'login-message';
+                downloadMessage.className = 'login-message';
+                downloadMessage.textContent = '';
 
                 if (!username || !password) {
-                    loginMessage.textContent = 'Vyplň prosím jméno a heslo.';
-                    loginMessage.classList.add('error');
+                    downloadMessage.textContent = 'Vyplň prosím jméno a heslo.';
+                    downloadMessage.classList.add('error');
                     return;
                 }
 
@@ -65,29 +108,20 @@
                     }
 
                     if (!response.ok) {
-                        loginMessage.textContent =
+                        downloadMessage.textContent =
                             data.error || `Chyba (HTTP ${response.status}).`;
-                        loginMessage.classList.add('error');
+                        downloadMessage.classList.add('error');
                         return;
                     }
 
-                    // Zobrazí stažící odkaz
-                    downloadLink.classList.remove('hidden');
-                    downloadLink.href = data.fileUrl;
-                    downloadLink.textContent = data.instructions || 'Stáhnout installer';
-
+                    showDownloadReady(data.fileUrl, data.instructions, data.filename);
+                    downloadMessage.textContent = 'Odkaz ke stažení je připraven.';
+                    downloadMessage.classList.add('success');
                 } catch {
-                    loginMessage.textContent =
-                        'Nepodařilo se spojit se serverem.';
-                    loginMessage.classList.add('error');
+                    downloadMessage.textContent = 'Nepodařilo se spojit se serverem.';
+                    downloadMessage.classList.add('error');
                 }
             });
-        }
-
-        // Initially hide the download link
-        const downloadLink = document.getElementById('download-link');
-        if (downloadLink) {
-            downloadLink.classList.add('hidden');
         }
     </script>
 </body>

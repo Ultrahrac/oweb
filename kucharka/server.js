@@ -48,11 +48,15 @@ const ROUTES = {
     // kalendar: { page: 'kalendar/kalendar.html', prefix: '/kalendar/' },
 };
 
+const INSTALLER_FILENAME = 'AetherBrowser-Setup-1.5.exe';
+const INSTALLER_FILE = path.join(ROOT_DIR, INSTALLER_FILENAME);
+
 const BLOCKED_FILES = new Set([
     '/users.json',
     '/kucharka/server.js',
     '/kucharka/recepty.json',
     '/ukoly/ukoly.json',
+    `/${INSTALLER_FILENAME}`,
 ]);
 
 const MIME_TYPES = {
@@ -187,6 +191,17 @@ function clearSessionCookie(req, res) {
         attrs.push('Secure');
     }
     res.setHeader('Set-Cookie', attrs.join('; '));
+}
+
+function createSession(req, res, user) {
+    const token = crypto.randomBytes(32).toString('hex');
+    sessions.set(token, {
+        username: user.username,
+        allowedKeys: user.allowedKeys,
+        expiresAt: Date.now() + SESSION_TTL_MS,
+    });
+    setSessionCookie(req, res, token);
+    return token;
 }
 
 function getClientIp(req) {
@@ -367,13 +382,17 @@ function serveStaticFile(req, reqPath, res) {
 
         const ext = path.extname(filePath).toLowerCase();
         const contentType = MIME_TYPES[ext] || 'application/octet-stream';
-        res.writeHead(200, {
+        const headers = {
             'Content-Type': contentType,
             'Cache-Control': routeKey ? 'no-store' : 'public, max-age=60',
             'X-Content-Type-Options': 'nosniff',
             'X-Frame-Options': 'DENY',
             'Referrer-Policy': 'same-origin',
-        });
+        };
+        if (ext === '.exe') {
+            headers['Content-Disposition'] = `attachment; filename="${path.basename(filePath)}"`;
+        }
+        res.writeHead(200, headers);
         fs.createReadStream(filePath).pipe(res);
     });
 }
@@ -415,13 +434,7 @@ const server = http.createServer(async (req, res) => {
 
             // Vytvoř session a vrať dostupné sekce
             loginAttempts.delete(ip);
-            const token = crypto.randomBytes(32).toString('hex');
-            sessions.set(token, {
-                username: matchedUser.username,
-                allowedKeys: matchedUser.allowedKeys,
-                expiresAt: Date.now() + SESSION_TTL_MS,
-            });
-            setSessionCookie(req, res, token);
+            createSession(req, res, matchedUser);
 
             // Sestav seznam dostupných sekcí z ROUTES
             const availableSections = getAvailableSections(matchedUser.allowedKeys);
@@ -453,24 +466,92 @@ const server = http.createServer(async (req, res) => {
         return;
     }
 
-    // POST /api/download - stažení installeru pro přihlášené uživatele
+    // POST /api/download - příprava odkazu na stažení installeru pro přihlášené uživatele
     if (req.method === 'POST' && pathname === '/api/download') {
-        const session = getSession(req);
-        if (!session || !userHasAccess(session, 'kucharka')) {
-            sendJson(res, 401, { error: 'Pro přístup k installeru se nejdřív přihlas.' });
-            return;
-        }
         try {
-            // Posleme URL odkaz a instrukce
-            const responseData = {
-                fileUrl: '/kucharka/installer.exe?token=' + session.token,
-                instructions: 'Klikni na tlačítko níže pro stažení installeru. Musíš být přihlášený.'
-            };
-            sendJson(res, 200, responseData);
+            let session = getSession(req);
+            if (!session) {
+                const body = await parseJsonBody(req);
+                const username = typeof body.username === 'string' ? body.username.trim() : '';
+                const password = typeof body.password === 'string' ? body.password : '';
+
+                if (!username || !password) {
+                    sendJson(res, 401, { error: 'Pro přístup k installeru se nejdřív přihlas.' });
+                    return;
+                }
+
+                const ip = getClientIp(req);
+                if (isRateLimited(ip)) {
+                    sendJson(res, 429, { error: 'Příliš mnoho pokusů. Zkus to prosím za pár minut.' });
+                    return;
+                }
+
+                const users = loadUsers();
+                const matchedUser = users.find(
+                    (user) =>
+                        user.username === username &&
+                        verifyPassword(password, user.passwordHash)
+                );
+
+                if (!matchedUser) {
+                    recordFailedLogin(ip);
+                    sendJson(res, 401, { error: 'Neplatné jméno nebo heslo.' });
+                    return;
+                }
+
+                loginAttempts.delete(ip);
+                createSession(req, res, matchedUser);
+                session = { username: matchedUser.username, allowedKeys: matchedUser.allowedKeys };
+            }
+
+            if (!fs.existsSync(INSTALLER_FILE)) {
+                sendJson(res, 404, { error: 'Instalační soubor nebyl nalezen.' });
+                return;
+            }
+
+            sendJson(res, 200, {
+                fileUrl: '/api/download/file',
+                filename: INSTALLER_FILENAME,
+                instructions: 'Klikni na tlačítko níže pro stažení installeru.',
+            });
         } catch (error) {
+            if (error.message === 'INVALID_JSON') {
+                sendJson(res, 400, { error: 'Neplatný JSON.' });
+                return;
+            }
+            if (error.message === 'PAYLOAD_TOO_LARGE') {
+                sendJson(res, 413, { error: 'Požadavek je příliš velký.' });
+                return;
+            }
             console.error('Chyba při generování downloadu:', error);
             sendJson(res, 500, { error: 'Nepodařilo se vygenerovat odkaz na stažení.' });
         }
+        return;
+    }
+
+    // GET /api/download/file - bezpečné stažení installeru přes session cookie
+    if (req.method === 'GET' && pathname === '/api/download/file') {
+        const session = getSession(req);
+        if (!session) {
+            sendJson(res, 401, { error: 'Pro stažení installeru se nejdřív přihlas.' });
+            return;
+        }
+        fs.stat(INSTALLER_FILE, (err, stats) => {
+            if (err || !stats.isFile()) {
+                sendJson(res, 404, { error: 'Instalační soubor nebyl nalezen.' });
+                return;
+            }
+            res.writeHead(200, {
+                'Content-Type': 'application/octet-stream',
+                'Content-Disposition': `attachment; filename="${INSTALLER_FILENAME}"`,
+                'Content-Length': stats.size,
+                'Cache-Control': 'no-store',
+                'X-Content-Type-Options': 'nosniff',
+                'X-Frame-Options': 'DENY',
+                'Referrer-Policy': 'same-origin',
+            });
+            fs.createReadStream(INSTALLER_FILE).pipe(res);
+        });
         return;
     }
 

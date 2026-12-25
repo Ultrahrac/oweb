@@ -4,8 +4,12 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="6c4b9e47-90f0-4ea6-8eab-f4c4afc044af" name="Changes" comment="upravy">
+    <list default="true" id="6c4b9e47-90f0-4ea6-8eab-f4c4afc044af" name="Changes" comment="priprava na eather">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/installer.html" beforeDir="false" afterPath="$PROJECT_DIR$/installer.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/kucharka/server.js" beforeDir="false" afterPath="$PROJECT_DIR$/kucharka/server.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/style.css" beforeDir="false" afterPath="$PROJECT_DIR$/style.css" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -26,6 +30,7 @@
   <component name="Git.Settings">
     <option name="PUSH_AUTO_UPDATE" value="true" />
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+    <option name="RESET_MODE" value="MIXED" />
   </component>
   <component name="GitHubPullRequestSearchHistory">{
   &quot;lastFilter&quot;: {
@@ -45,61 +50,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0000440413949547" />
-      <entry key="MS500" value="1.2330553305723988" />
-      <entry key="S2" value="2.400149878256369" />
-      <entry key="S5" value="3.6423778014454116" />
-      <entry key="S10" value="4.750227028666798" />
-      <entry key="S30" value="6.056378451647193" />
-      <entry key="S60" value="6.579034100405575" />
-      <entry key="M2" value="7.597586631227672" />
-      <entry key="M5" value="10.47258176333126" />
-      <entry key="M10" value="14.957995681415829" />
-      <entry key="M15" value="22.40431472793974" />
-      <entry key="M30" value="52.347703833726946" />
-      <entry key="H1" value="100.99052789445622" />
-      <entry key="H2" value="153.79642954247848" />
-      <entry key="H4" value="202.24501029116644" />
-      <entry key="D1" value="276.5784041367957" />
-      <entry key="W1" value="295.57345205456863" />
+      <entry key="MS100" value="1.0045497405721424" />
+      <entry key="MS500" value="1.3401087773538243" />
+      <entry key="S2" value="1.8871992945076503" />
+      <entry key="S5" value="2.9682333897604165" />
+      <entry key="S10" value="4.748582605769929" />
+      <entry key="S30" value="9.581806113123713" />
+      <entry key="S60" value="13.309779837345468" />
+      <entry key="M2" value="16.405513116029184" />
+      <entry key="M5" value="19.480483840139897" />
+      <entry key="M10" value="23.81921892170444" />
+      <entry key="M15" value="29.55532609809767" />
+      <entry key="M30" value="53.96966785642204" />
+      <entry key="H1" value="101.74856552323112" />
+      <entry key="H2" value="160.1085737147076" />
+      <entry key="H4" value="215.64081062075618" />
+      <entry key="D1" value="301.1827441458943" />
+      <entry key="W1" value="323.0532718260612" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
       <entry key="S2" value="0.0" />
-      <entry key="S5" value="1.0598757760500131E-160" />
-      <entry key="S10" value="1.0295030763074461E-80" />
-      <entry key="S30" value="2.191190692008355E-27" />
-      <entry key="S60" value="5.062642737155267E-14" />
-      <entry key="M2" value="2.829935071827355E-7" />
-      <entry key="M5" value="0.004213239930112843" />
-      <entry key="M10" value="0.1366689395703592" />
-      <entry key="M15" value="0.487197048720612" />
-      <entry key="M30" value="2.007920223906293" />
-      <entry key="H1" value="4.514678191036296" />
-      <entry key="H2" value="7.363893086475716" />
-      <entry key="H4" value="10.429587072072888" />
-      <entry key="D1" value="16.1139932637496" />
-      <entry key="W1" value="17.707850945861427" />
+      <entry key="S5" value="6.6058848276504155E-251" />
+      <entry key="S10" value="8.127662557061825E-126" />
+      <entry key="S30" value="2.0251608026835065E-42" />
+      <entry key="S60" value="1.5391003971906736E-21" />
+      <entry key="M2" value="4.934251776037174E-11" />
+      <entry key="M5" value="1.321886372241629E-4" />
+      <entry key="M10" value="0.024207993363545285" />
+      <entry key="M15" value="0.15366110788888576" />
+      <entry key="M30" value="1.1276546357855146" />
+      <entry key="H1" value="3.383308710061269" />
+      <entry key="H2" value="6.374775405702506" />
+      <entry key="H4" value="9.703889023011708" />
+      <entry key="D1" value="15.921462645416682" />
+      <entry key="W1" value="17.677470151880897" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.8010971974927602" />
-      <entry key="MS500" value="1.1709848370960294" />
-      <entry key="S2" value="2.364510913604275" />
-      <entry key="S5" value="3.6211474132787913" />
-      <entry key="S10" value="4.736328086759738" />
-      <entry key="S30" value="6.050388808176536" />
-      <entry key="S60" value="6.575788716577042" />
-      <entry key="M2" value="7.595825448108731" />
-      <entry key="M5" value="10.47583104490055" />
-      <entry key="M10" value="15.091300116117832" />
-      <entry key="M15" value="22.88334955025343" />
-      <entry key="M30" value="54.335933963954496" />
-      <entry key="H1" value="105.48042289052749" />
-      <entry key="H2" value="161.13908826370158" />
-      <entry key="H4" value="212.65953371976835" />
-      <entry key="D1" value="292.6886221983585" />
-      <entry key="W1" value="313.2807147804411" />
+      <entry key="MS100" value="0.9308923787492639" />
+      <entry key="MS500" value="1.3212241167035548" />
+      <entry key="S2" value="1.880922658513435" />
+      <entry key="S5" value="2.9644960072936093" />
+      <entry key="S10" value="4.745689891418935" />
+      <entry key="S30" value="9.579731258400848" />
+      <entry key="S60" value="13.308135296072539" />
+      <entry key="M2" value="16.404373800276343" />
+      <entry key="M5" value="19.47999591105134" />
+      <entry key="M10" value="23.84247550047925" />
+      <entry key="M15" value="29.706147452368278" />
+      <entry key="M30" value="55.08610871088821" />
+      <entry key="H1" value="105.11321537731334" />
+      <entry key="H2" value="166.46492125835556" />
+      <entry key="H4" value="225.33066058580596" />
+      <entry key="D1" value="317.10047266556614" />
+      <entry key="W1" value="340.7301541888165" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -111,38 +116,39 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;DefaultHtmlFileTemplate&quot;: &quot;HTML File&quot;,
-    &quot;JavaScript Debug.ai.html.executor&quot;: &quot;Debug&quot;,
-    &quot;JavaScript Debug.index.html.executor&quot;: &quot;Run&quot;,
-    &quot;JavaScript Debug.kucharka.html.executor&quot;: &quot;Debug&quot;,
-    &quot;JavaScript Debug.ukoly.html.executor&quot;: &quot;Debug&quot;,
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;Node.js.server.js.executor&quot;: &quot;Debug&quot;,
-    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
-    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
-    &quot;disable.download.node.interpreter.editor.notification&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
-    &quot;git.auto.fetch.suggestion.counter&quot;: &quot;1&quot;,
-    &quot;javascript.preferred.runtime.type.id&quot;: &quot;node&quot;,
-    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;T:/web/osobniweb&quot;,
-    &quot;list.type.of.created.stylesheet&quot;: &quot;CSS&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "DefaultHtmlFileTemplate": "HTML File",
+    "JavaScript Debug.ai.html.executor": "Debug",
+    "JavaScript Debug.index.html.executor": "Debug",
+    "JavaScript Debug.installer.html.executor": "Debug",
+    "JavaScript Debug.kucharka.html.executor": "Debug",
+    "JavaScript Debug.ukoly.html.executor": "Debug",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "Node.js.server.js.executor": "Debug",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
+    "disable.download.node.interpreter.editor.notification": "true",
+    "git-widget-placeholder": "master",
+    "git.auto.fetch.suggestion.counter": "1",
+    "javascript.preferred.runtime.type.id": "node",
+    "junie.onboarding.icon.badge.shown": "true",
+    "last_opened_file_path": "T:/web/osobniweb",
+    "list.type.of.created.stylesheet": "CSS",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "to.speed.mode.migration.done": "true"
   }
-}</component>
+}]]></component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
@@ -169,6 +175,7 @@
       <workItem from="1798052211001" duration="274000" />
       <workItem from="1798052746503" duration="2358000" />
       <workItem from="1798058207896" duration="66000" />
+      <workItem from="1798212848628" duration="1968000" />
     </task>
     <task id="LOCAL-00001" summary="start">
       <option name="closed" value="true" />
@@ -266,7 +273,15 @@
       <option name="project" value="LOCAL" />
       <updated>1798057572612</updated>
     </task>
-    <option name="localTasksCounter" value="13" />
+    <task id="LOCAL-00013" summary="priprava na eather">
+      <option name="closed" value="true" />
+      <created>1798213271195</created>
+      <option name="number" value="00013" />
+      <option name="presentableId" value="LOCAL-00013" />
+      <option name="project" value="LOCAL" />
+      <updated>1798213271195</updated>
+    </task>
+    <option name="localTasksCounter" value="14" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -295,6 +310,7 @@
     <MESSAGE value="uprava ukolu 2" />
     <MESSAGE value="odstranění klíče" />
     <MESSAGE value="upravy" />
-    <option name="LAST_COMMIT_MESSAGE" value="upravy" />
+    <MESSAGE value="priprava na eather" />
+    <option name="LAST_COMMIT_MESSAGE" value="priprava na eather" />
   </component>
 </project>

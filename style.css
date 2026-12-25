@@ -255,6 +255,16 @@ a:hover {
     transform: translateY(0);
 }
 
+.install-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    margin-top: 0.75rem;
+    color: #00eaff;
+    text-align: center;
+}
+
 .login-message {
     min-height: 1.2em;
     margin: 0;

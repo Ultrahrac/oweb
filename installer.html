@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="cz">
+<head>
+    <meta charset="UTF-8">
+    <title>Instalační soubor</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Oliver Prosický</h1>
+    </header>
+    <section class="kontakty">
+        <div>
+            <h2>Stažení installeru</h2>
+            <div class="login-column">
+                <form id="download-form" class="login-form" novalidate>
+                    <div class="form-group">
+                        <label for="download-username">Jméno</label>
+                        <input type="text" id="download-username" name="username" placeholder="Zadej jméno" autocomplete="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="download-password">Heslo</label>
+                        <input type="password" id="download-password" name="password" placeholder="Zadej heslo" autocomplete="current-password" required>
+                    </div>
+                    <button type="submit" class="login-btn">Přihlásit se a stáhnout</button>
+                    <p id="login-message" class="login-message" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <script src="index.js"></script>
+    <script>
+        // Handle download form submission
+        const downloadForm = document.getElementById('download-form');
+        if (downloadForm) {
+            downloadForm.addEventListener('submit', async (event) => {
+                event.preventDefault();
+
+                const username = document.getElementById('download-username').value.trim();
+                const password = document.getElementById('download-password').value;
+
+                const loginMessage = document.getElementById('login-message');
+                loginMessage.className = 'login-message';
+
+                if (!username || !password) {
+                    loginMessage.textContent = 'Vyplň prosím jméno a heslo.';
+                    loginMessage.classList.add('error');
+                    return;
+                }
+
+                try {
+                    const response = await fetch('/api/download', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ username, password }),
+                    });
+
+                    let data = {};
+                    try {
+                        data = await response.json();
+                    } catch {
+                        // Prázdná nebo ne-JSON odpověď
+                    }
+
+                    if (!response.ok) {
+                        loginMessage.textContent =
+                            data.error || `Chyba (HTTP ${response.status}).`;
+                        loginMessage.classList.add('error');
+                        return;
+                    }
+
+                    // Zobrazí stažící odkaz
+                    downloadLink.classList.remove('hidden');
+                    downloadLink.href = data.fileUrl;
+                    downloadLink.textContent = data.instructions || 'Stáhnout installer';
+
+                } catch {
+                    loginMessage.textContent =
+                        'Nepodařilo se spojit se serverem.';
+                    loginMessage.classList.add('error');
+                }
+            });
+        }
+
+        // Initially hide the download link
+        const downloadLink = document.getElementById('download-link');
+        if (downloadLink) {
+            downloadLink.classList.add('hidden');
+        }
+    </script>
+</body>
+</html>

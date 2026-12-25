@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastScanned": 1798037443166,
+  "lastScanned": 1798212633044,
   "projectRoot": "T:\\web\\osobniweb",
   "techStack": {
     "languages": [
@@ -44,11 +44,21 @@
   },
   "customNotes": [],
   "directoryMap": {
+    "ai": {
+      "path": "ai",
+      "purpose": null,
+      "fileCount": 2,
+      "lastAccessed": 1798212632921,
+      "keyFiles": [
+        "ai.html",
+        "ai.js"
+      ]
+    },
     "img": {
       "path": "img",
       "purpose": null,
       "fileCount": 8,
-      "lastAccessed": 1798037443078,
+      "lastAccessed": 1798212632922,
       "keyFiles": [
         "fac.png",
         "favicon.svg",
@@ -61,38 +71,49 @@
       "path": "kucharka",
       "purpose": null,
       "fileCount": 4,
-      "lastAccessed": 1798037443085,
+      "lastAccessed": 1798212632922,
       "keyFiles": [
         "kucharka.html",
         "kucharka.js",
         "recepty.json",
         "server.js"
       ]
+    },
+    "ukoly": {
+      "path": "ukoly",
+      "purpose": null,
+      "fileCount": 3,
+      "lastAccessed": 1798212632923,
+      "keyFiles": [
+        "ukoly.html",
+        "ukoly.js",
+        "ukoly.json"
+      ]
     }
   },
   "hotPaths": [
     {
       "path": "kucharka/server.js",
-      "accessCount": 30.57574620744291,
-      "lastAccessed": 1798057285610,
+      "accessCount": 14.764331043740553,
+      "lastAccessed": 1798212966775,
       "type": "file"
     },
     {
       "path": "package.json",
-      "accessCount": 1,
-      "lastAccessed": 1798037771535,
+      "accessCount": 1.2456778818646197,
+      "lastAccessed": 1798212745369,
       "type": "file"
     },
     {
       "path": "index.js",
-      "accessCount": 16.647615159674316,
-      "lastAccessed": 1798053918165,
+      "accessCount": 5.655385543555401,
+      "lastAccessed": 1798212750997,
       "type": "file"
     },
     {
       "path": "users.json",
-      "accessCount": 5.542336323083754,
-      "lastAccessed": 1798053543986,
+      "accessCount": 2.5450744232587086,
+      "lastAccessed": 1798212763455,
       "type": "file"
     },
     {
@@ -103,20 +124,20 @@
     },
     {
       "path": "kucharka/kucharka.js",
-      "accessCount": 1.8936257852050544,
-      "lastAccessed": 1798051814586,
+      "accessCount": 1.520676665924789,
+      "lastAccessed": 1798212751140,
       "type": "file"
     },
     {
       "path": "index.html",
-      "accessCount": 8.870851799412243,
-      "lastAccessed": 1798051865733,
+      "accessCount": 6.433150811161556,
+      "lastAccessed": 1798212961340,
       "type": "file"
     },
     {
       "path": "ukoly/ukoly.json",
-      "accessCount": 2.8114529381714317,
-      "lastAccessed": 1798053325126,
+      "accessCount": 1.7823922264019172,
+      "lastAccessed": 1798212763535,
       "type": "file"
     },
     {
@@ -127,14 +148,14 @@
     },
     {
       "path": "ukoly/ukoly.js",
-      "accessCount": 13.916520525888531,
-      "lastAccessed": 1798053325036,
+      "accessCount": 4.873177269723602,
+      "lastAccessed": 1798212751103,
       "type": "file"
     },
     {
       "path": "style.css",
-      "accessCount": 6.861778721389576,
-      "lastAccessed": 1798055555287,
+      "accessCount": 2.9443036234703275,
+      "lastAccessed": 1798212745319,
       "type": "file"
     },
     {
@@ -147,6 +168,36 @@
       "path": "ai/ai.js",
       "accessCount": 1,
       "lastAccessed": 1798053948399,
+      "type": "file"
+    },
+    {
+      "path": "",
+      "accessCount": 1.9998269367679864,
+      "lastAccessed": 1798212763348,
+      "type": "directory"
+    },
+    {
+      "path": "kucharka/recepty.json",
+      "accessCount": 1,
+      "lastAccessed": 1798212763607,
+      "type": "file"
+    },
+    {
+      "path": "installer.html",
+      "accessCount": 1.9987200779555305,
+      "lastAccessed": 1798212971939,
+      "type": "file"
+    },
+    {
+      "path": "kucharka",
+      "accessCount": 1,
+      "lastAccessed": 1798212824531,
+      "type": "directory"
+    },
+    {
+      "path": "kucharka/installer.exe",
+      "accessCount": 1,
+      "lastAccessed": 1798212952001,
       "type": "file"
     }
   ],

@@ -453,6 +453,27 @@ const server = http.createServer(async (req, res) => {
         return;
     }
 
+    // POST /api/download - stažení installeru pro přihlášené uživatele
+    if (req.method === 'POST' && pathname === '/api/download') {
+        const session = getSession(req);
+        if (!session || !userHasAccess(session, 'kucharka')) {
+            sendJson(res, 401, { error: 'Pro přístup k installeru se nejdřív přihlas.' });
+            return;
+        }
+        try {
+            // Posleme URL odkaz a instrukce
+            const responseData = {
+                fileUrl: '/kucharka/installer.exe?token=' + session.token,
+                instructions: 'Klikni na tlačítko níže pro stažení installeru. Musíš být přihlášený.'
+            };
+            sendJson(res, 200, responseData);
+        } catch (error) {
+            console.error('Chyba při generování downloadu:', error);
+            sendJson(res, 500, { error: 'Nepodařilo se vygenerovat odkaz na stažení.' });
+        }
+        return;
+    }
+
     // Ochrana API kuchařky
     if (pathname === '/api/recipes' || pathname.startsWith('/api/recipes/')) {
         const session = getSession(req);

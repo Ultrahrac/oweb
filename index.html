@@ -47,9 +47,97 @@
                 <div id="section-list" class="section-list"></div>
                 <button type="button" id="section-logout-btn" class="link-back-btn">← Odhlásit se</button>
             </div>
+            <!-- Download sekce pro přihlášené uživatele -->
+            <div id="download-section" class="login-form" hidden>
+                <h2>Stažení installeru</h2>
+                <p class="login-message info" id="download-instructions">Pro stažení installeru se přihlaste.</p>
+                <form id="download-form" class="login-form" novalidate>
+                    <div class="form-group">
+                        <label for="download-username">Jméno</label>
+                        <input type="text" id="download-username" name="username" placeholder="Zadej jméno" autocomplete="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="download-password">Heslo</label>
+                        <input type="password" id="download-password" name="password" placeholder="Zadej heslo" autocomplete="current-password" required>
+                    </div>
+                    <button type="submit" class="login-btn">Přihlásit se a stáhnout</button>
+                    <p id="download-message" class="login-message" role="status" aria-live="polite"></p>
+                </form>
+                <a id="download-link" class="login-btn secondary" href="#" download class="hidden">Stáhnout installer</a>
+            </div>
         </div>
     </section>
 
     <script src="index.js"></script>
+    <script>
+        // Handle download form submission
+        document.addEventListener('DOMContentLoaded', () => {
+            const downloadForm = document.getElementById('download-form');
+            if (downloadForm) {
+                downloadForm.addEventListener('submit', async (event) => {
+                    event.preventDefault();
+
+                    const username = document.getElementById('download-username').value.trim();
+                    const password = document.getElementById('download-password').value;
+
+                    const downloadMessage = document.getElementById('download-message');
+                    downloadMessage.className = 'login-message';
+
+                    if (!username || !password) {
+                        downloadMessage.textContent = 'Vyplň prosím jméno a heslo.';
+                        downloadMessage.classList.add('error');
+                        return;
+                    }
+
+                    try {
+                        const response = await fetch('/api/download', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ username, password }),
+                        });
+
+                        let data = {};
+                        try {
+                            data = await response.json();
+                        } catch {
+                            // Prázdná nebo ne-JSON odpověď
+                        }
+
+                        if (!response.ok) {
+                            downloadMessage.textContent =
+                                data.error || `Chyba (HTTP ${response.status}).`;
+                            downloadMessage.classList.add('error');
+                            return;
+                        }
+
+                        // Zobrazí stažící odkaz
+                        const downloadLink = document.getElementById('download-link');
+                        const downloadInstructions = document.getElementById('download-instructions');
+                        if (downloadLink && data.fileUrl) {
+                            downloadLink.href = data.fileUrl;
+                            downloadLink.classList.remove('hidden');
+                            downloadLink.textContent = 'Stáhnout installer';
+                            downloadInstructions.classList.add('hidden');
+                        }
+                        downloadMessage.textContent = data.instructions || 'Link připraven.';
+                        downloadMessage.classList.add('success');
+                    } catch {
+                        downloadMessage.textContent = 'Nepodařilo se spojit se serverem.';
+                        downloadMessage.classList.add('error');
+                    }
+                });
+            }
+
+            // Initially hide the download link and show instructions
+            const downloadLink = document.getElementById('download-link');
+            const downloadInstructions = document.getElementById('download-instructions');
+            if (downloadLink) {
+                downloadLink.classList.add('hidden');
+            }
+            if (downloadInstructions) {
+                downloadInstructions.classList.remove('hidden');
+            }
+        });
+    </script>
 </body>
 </html>
